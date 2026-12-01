@@ -1,0 +1,157 @@
+page {
+  background: var(--c-bg);
+}
+.lg {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding-left: 40rpx;
+  padding-right: 40rpx;
+  padding-bottom: calc(48rpx + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+/* 品牌区 */
+.lg-brand {
+  padding-top: 120rpx;
+  text-align: center;
+}
+/* Logo：暖橙渐变圆角方块 + 内嵌刀叉 SVG */
+.lg-logo {
+  width: 176rpx;
+  height: 176rpx;
+  margin: 0 auto 40rpx;
+  border-radius: 48rpx;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 3c-1.6 2.2-2 4.6-.8 6.9l1 1.6V21'/%3E%3Cpath d='M10 3v4.5M14.5 3v4.5M19 3v4.5'/%3E%3Cpath d='M10 7.5h9'/%3E%3Cpath d='M14.5 10.8c0 1.6.7 2.4 2 2.9V21'/%3E%3C/svg%3E") center / 46% no-repeat,
+    linear-gradient(150deg, #F0A97E 0%, #D97A49 100%);
+  box-shadow: 0 12rpx 32rpx rgba(224, 133, 90, .28);
+}
+.lg-title {
+  font-size: 52rpx;
+  font-weight: 700;
+  color: var(--c-text);
+  letter-spacing: 1rpx;
+}
+.lg-sub {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  font-weight: 300;
+  color: var(--c-text-2);
+}
+/* 表单区 */
+.lg-form {
+  width: 100%;
+  margin-top: 96rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ========== 头像区（正圆 + 图片不被挤成默认尺寸） ==========
+   要点：image 不再作为 button 的子节点，而是直接铺在外层容器里。
+   button 的盒模型（默认 320×240 的 image 基准、原生 ::after 边框）
+   会让图片只露出左上角，看起来像被放大到只剩一块。 */
+.lg-avatar-wrap {
+  position: relative;
+  width: 176rpx;
+  height: 176rpx;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--c-track);
+  /* iOS 上 overflow + border-radius 偶发裁不圆，强制独立图层兜底 */
+  transform: translateZ(0);
+}
+/* 头像图片：绝对定位铺满，尺寸写死不依赖父级百分比 */
+.lg-avatar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 176rpx;
+  height: 176rpx;
+  display: block;
+  border-radius: 50%;
+}
+/* 空状态加号：铺满并居中，位于透明 button 下层 */
+.lg-empty {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 176rpx;
+  height: 176rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56rpx;
+  font-weight: 300;
+  color: var(--c-text-3);
+}
+/* 透明 button：只盖在最上层接点击，视觉完全不可见 */
+.lg-avatar-btn {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 176rpx;
+  height: 176rpx;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  line-height: 1;
+  border-radius: 50%;
+  z-index: 2;
+}
+.lg-avatar-btn::after {
+  border: none !important;
+  border-radius: 50% !important;
+}
+/* ===================================== */
+
+.lg-avatar-tip {
+  margin-top: 20rpx;
+  font-size: var(--fs-cap);
+  font-weight: 300;
+  color: var(--c-text-3);
+}
+.lg-field {
+  width: 100%;
+  margin-top: 56rpx;
+  background: var(--c-card);
+  border-radius: var(--r-card);
+  box-shadow: var(--sh-card);
+  padding: 0 40rpx;
+  box-sizing: border-box;
+}
+.lg-input {
+  height: 104rpx;
+  font-size: var(--fs-body);
+  color: var(--c-text);
+  text-align: center;
+  box-sizing: border-box;
+}
+.lg-ph {
+  color: var(--c-text-3);
+  font-weight: 300;
+}
+.lg-enter {
+  width: 100%;
+  margin-top: 56rpx;
+}
+.lg-skip {
+  margin-top: 32rpx;
+  padding: 16rpx 24rpx;
+  font-size: var(--fs-sub);
+  font-weight: 300;
+  color: var(--c-text-2);
+}
+.lg-skip:active {
+  opacity: 0.6;
+}
+.lg-foot {
+  margin-top: auto;
+  padding-top: 64rpx;
+  font-size: var(--fs-mini);
+  font-weight: 300;
+  color: var(--c-text-3);
+}

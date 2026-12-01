@@ -1,0 +1,214 @@
+/* 食小卡 · 对话面板。
+   宿主尺寸由使用方决定：全屏页给 100vh，抽屉给半屏高度。
+   用 flex 伸缩而非 height:100%，避免在 auto 高度的 flex 父级里算成 0。
+
+   色值与字号一律写字面值，不要换成 var(--x)：本组件同时挂在 pages/ai（页面树内，
+   继承得到 page 上的令牌）和 custom-tab-bar 的抽屉里（独立渲染节点，继承不到），
+   用变量会在抽屉形态下静默失效——气泡背景透明、只剩文字。 */
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  box-sizing: border-box;
+  background: #F7F5F2;
+}
+
+/* 键盘弹起：容器已按键盘高度留出底部空间，输入栏自身的 safe-area 留白要收掉，
+   否则会多出一段空隙 */
+.kb-on .bar {
+  padding-bottom: 16rpx;
+}
+
+/* ---- 免责条（常驻，不可滚动隐藏） ---- */
+.tip {
+  flex: 0 0 auto;
+  padding: 16rpx 40rpx;
+  background: rgba(230, 138, 94, .12);
+  color: #B0602F;
+  font-size: 22rpx;
+  line-height: 1.5;
+  text-align: center;
+  margin: 16rpx 24rpx 0;
+  border-radius: 24rpx;
+}
+
+.is-compact .tip {
+  padding: 10rpx 32rpx;
+  margin: 12rpx 24rpx 0;
+}
+
+/* ---- 消息流 ---- */
+.flow {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 24rpx 24rpx 8rpx;
+  box-sizing: border-box;
+}
+
+.hello {
+  padding: 32rpx 8rpx 24rpx;
+}
+
+.hello-t {
+  font-size: 24rpx;
+  color: #C4BAB1;
+  margin-bottom: 16rpx;
+}
+
+.quicks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.quick {
+  padding: 14rpx 24rpx;
+  background: #FFFFFF;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  color: #8A7F76;
+  box-shadow: 0 2rpx 6rpx rgba(43, 33, 24, .05);
+}
+.quick:active {
+  background: #F3EFEA;
+}
+
+.row {
+  display: flex;
+  margin-bottom: 20rpx;
+}
+
+.row.user {
+  justify-content: flex-end;
+}
+
+.row.assistant {
+  justify-content: flex-start;
+}
+
+.bub {
+  max-width: 76%;
+  padding: 20rpx 24rpx;
+  border-radius: 36rpx;
+  font-size: 28rpx;
+  line-height: 1.65;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.row.user .bub {
+  background: #E68A5E;
+  color: #FFFFFF;
+  border-bottom-right-radius: 12rpx;
+}
+
+.row.assistant .bub {
+  background: #FFFFFF;
+  color: #2B2118;
+  border-bottom-left-radius: 12rpx;
+  box-shadow: 0 2rpx 6rpx rgba(43, 33, 24, .05);
+}
+
+/* 等待/输出中的三点动画 */
+.dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-left: 12rpx;
+  vertical-align: middle;
+}
+
+.d {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: #C4BAB1;
+  animation: blink 1.2s infinite ease-in-out;
+}
+.d:nth-child(2) { animation-delay: .2s; }
+.d:nth-child(3) { animation-delay: .4s; }
+
+@keyframes blink {
+  0%, 60%, 100% { opacity: .25; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-4rpx); }
+}
+
+/* ---- 底部输入栏 ---- */
+.bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+  gap: 16rpx;
+  padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom));
+  background: #FFFFFF;
+  border-top: 1rpx solid #F0ECE7;
+}
+
+.is-compact .bar {
+  padding: 12rpx 24rpx calc(12rpx + env(safe-area-inset-bottom));
+}
+
+.ipt {
+  flex: 1 1 auto;
+  min-height: 80rpx;
+  max-height: 240rpx;
+  padding: 20rpx 24rpx;
+  box-sizing: border-box;
+  background: #F3EFEA;
+  border-radius: 36rpx;
+  font-size: 28rpx;
+  line-height: 1.5;
+  color: #2B2118;
+  width: auto;
+}
+
+.ipt-ph {
+  color: #C4BAB1;
+}
+
+.send {
+  flex: 0 0 auto;
+  height: 80rpx;
+  min-width: 140rpx;
+  padding: 0 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 36rpx;
+  background: #ECE7E0;
+  color: #C4BAB1;
+  font-size: 28rpx;
+  font-weight: 500;
+  transition: background .2s, color .2s;
+}
+
+.send.on {
+  background: #E68A5E;
+  color: #FFFFFF;
+}
+.send.on:active {
+  background: #B0602F;
+}
+
+/* 发送中的转圈 */
+.spin {
+  width: 32rpx;
+  height: 32rpx;
+  border: 4rpx solid rgba(230, 138, 94, .28);
+  border-top-color: #B0602F;
+  border-radius: 50%;
+  animation: rot .8s linear infinite;
+}
+
+@keyframes rot {
+  to { transform: rotate(360deg); }
+}

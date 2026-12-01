@@ -1,0 +1,53 @@
+/* 左滑删除单元格
+   CSS 变量是继承值，不受样式隔离影响；这里仍带兜底值防止取不到。 */
+.sc-wrap {
+  position: relative;
+  overflow: hidden;
+  background: var(--c-card, #FFFFFF);
+}
+
+/* 右侧删除区（绝对定位，被内容层盖住） */
+.sc-actions {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  background: var(--c-over, #C9524F);
+}
+
+.sc-del {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 26rpx;
+  font-weight: 500;
+  letter-spacing: 1rpx;
+}
+
+/* 内容层：卡片底色，滑动时整体左移 */
+.sc-body {
+  position: relative;
+  z-index: 1;
+  background: var(--c-card, #FFFFFF);
+  transition: transform .2s ease;
+  will-change: transform;
+}
+
+/* 展开时的点击遮罩，盖住内容层可见区域 */
+.sc-cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  transition: transform .2s ease;
+}
+
+/* 手指拖动过程中关掉动画，避免跟手迟滞 */
+.sc-nodrag {
+  transition: none !important;
+}

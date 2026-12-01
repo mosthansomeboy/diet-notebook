@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "sheet": "/components/sheet/sheet",
+    "ai-chat": "/components/ai-chat/ai-chat"
+  }
+}

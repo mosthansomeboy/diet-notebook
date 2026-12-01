@@ -1,0 +1,580 @@
+/* ===== 全年记录页 ===== */
+
+.monthbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-4) 40rpx var(--sp-1);
+}
+
+.arrow {
+  width: 68rpx;
+  height: 68rpx;
+  line-height: 64rpx;
+  text-align: center;
+  font-size: 42rpx;
+  color: var(--c-text-2);
+  background: var(--c-fill);
+  border-radius: 50%;
+  transition: opacity .12s ease;
+}
+
+.mtext {
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  color: var(--c-text);
+}
+
+/* ===== 日历 ===== */
+.wrow {
+  display: flex;
+  margin-bottom: var(--sp-1);
+}
+
+.wcell {
+  width: 14.28%;
+  text-align: center;
+  font-size: var(--fs-mini);
+  font-weight: 300;
+  color: var(--c-text-3);
+}
+
+.ggrid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.gcell {
+  width: 14.28%;
+  height: 122rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* box-sizing 必须加，否则 today/sel 的 2rpx 环会把格子撑大 4rpx 导致错位 */
+.day {
+  position: relative;
+  width: 100rpx;
+  height: 100rpx;
+  box-sizing: border-box;
+  border-radius: 30rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.dn {
+  font-size: var(--fs-body);
+  color: var(--c-text);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.dk {
+  font-size: 21rpx;
+  color: var(--c-primary-ink);
+  font-weight: 500;
+  line-height: 1.2;
+  margin-top: 2rpx;
+}
+
+.dku {
+  font-size: 14rpx;
+  font-weight: 300;
+  color: var(--c-text-3);
+  margin-left: 2rpx;
+}
+
+/* ------------------------------------------------------------------
+   四种格子状态用「底 / 环 / 色相」三个独立维度区分，互不顶掉：
+   .has   有记录  → 只改底色
+   .today 今天    → 只加环
+   .sel   当前选中 → 底色 + 环 + 字色
+   .over  超标    → 换色相（红）
+   ------------------------------------------------------------------ */
+.day.has {
+  background: #FAEDE7;
+}
+
+.day.has .dn {
+  color: var(--c-text);
+  font-weight: 600;
+}
+
+.day.over {
+  background: rgba(201, 82, 79, .10);
+}
+
+.day.over .dn {
+  color: var(--c-over);
+}
+
+.day.today {
+  border: 2rpx solid var(--c-primary);
+}
+
+.day.sel {
+  background: var(--c-primary-weak);
+  border: 2rpx solid var(--c-primary);
+}
+
+.day.sel .dn,
+.day.sel .dk,
+.day.sel .dku {
+  color: var(--c-primary-ink);
+}
+
+/* 有体重记录的标记：右上角小圆点 */
+.day.hasw::after {
+  content: '';
+  position: absolute;
+  top: 6rpx;
+  right: 6rpx;
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: var(--c-ok);
+}
+
+/* ===== 图例 ===== */
+.legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: var(--sp-3);
+  font-size: var(--fs-cap);
+  font-weight: 300;
+  color: var(--c-text-2);
+}
+
+.lg {
+  display: flex;
+  align-items: center;
+}
+
+.lgdot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  margin-right: 6rpx;
+}
+/* 图例点用实心浅色，比"浅底+描边"更干净，也能在 16rpx 下看清 */
+.lgdot.ok { background: #A8D5BA; }
+.lgdot.un { background: #E8A5A2; }
+.lgdot.w  { background: var(--c-text-3); }
+
+
+
+
+
+
+
+
+
+
+/* ===== 月汇总 ===== */
+.stat4 {
+  display: flex;
+}
+
+.st {
+  flex: 1;
+  text-align: center;
+}
+
+.sv {
+  font-size: var(--fs-h2);
+  font-weight: 500;
+  display: block;
+  line-height: 1.2;
+  color: var(--c-text);
+}
+
+.sl {
+  font-size: var(--fs-cap);
+  font-weight: 300;
+  color: var(--c-text-3);
+  display: block;
+  margin-top: 4rpx;
+}
+
+.mac {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  justify-content: center;
+  margin-top: var(--sp-3);
+}
+
+.divider {
+  height: 2rpx;
+  background: var(--c-line);
+  margin: var(--sp-4) 0;
+}
+
+/* 本月体重行：变化必须跟体重同一行，空间不够也不换行、不折行 */
+.wline {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: nowrap;
+}
+
+.wlab {
+  flex: 0 0 auto;
+  font-size: var(--fs-sub);
+  font-weight: 400;
+  color: var(--c-text-2);
+  margin-right: 14rpx;
+}
+
+.wval {
+  flex: 0 0 auto;
+  font-size: var(--fs-h2);
+  font-weight: 500;
+  color: var(--c-text);
+}
+
+.wchg {
+  /* 这个元素历史上被写过 style="width:122rpx;display:block" 把变化挤到下一行；
+     万一又被恢复，这里有 !important 兜住，保持一致的单行内联 */
+  display: inline !important;
+  width: auto !important;
+  box-sizing: content-box !important;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: 26rpx;
+  font-weight: 500;
+  margin-left: var(--sp-3);
+}
+/* 体重下降是好事，国内习惯用绿；上升用主色沉档提醒 */
+.wchg.down { color: var(--c-ok); }
+.wchg.up   { color: var(--c-primary-ink); }
+
+.wcnt {
+  margin-left: auto;
+  font-size: var(--fs-cap);
+  font-weight: 300;
+  color: var(--c-text-3);
+}
+
+/* ===== 年度柱状图 ===== */
+.ybar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: var(--sp-1);
+}
+
+.ybcol {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.ybval {
+  font-size: 16rpx;
+  font-weight: 400;
+  color: var(--c-primary-ink);
+}
+
+.ybar-wrap {
+  width: 100%;
+  height: 168rpx;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.ybar-in {
+  width: 46%;
+  min-height: 4rpx;
+  background: var(--c-primary);
+  border-radius: var(--r-pill);
+}
+
+.yblab {
+  font-size: var(--fs-mini);
+  font-weight: 300;
+  color: var(--c-text-2);
+  margin-top: 6rpx;
+}
+
+.ybday {
+  font-size: 15rpx;
+  font-weight: 300;
+  color: var(--c-text-3);
+}
+
+.pad {
+  height: calc(48rpx + env(safe-area-inset-bottom));
+}
+
+/* ===== 摄入与体重：一屏 7 天，横向可拖 ===== */
+.winbar {
+  font-size: var(--fs-cap);
+  font-weight: 300;
+  color: var(--c-text-2);
+  margin: -8rpx 0 var(--sp-2);
+}
+
+.chartrow {
+  display: flex;
+  align-items: flex-start;
+}
+
+/* 图例：颜色对齐两条 Y 轴，看轴之前先知道哪行数字属于哪个图 */
+.legend {
+  display: flex;
+  align-items: center;
+  margin: 0 0 var(--sp-2);
+}
+.lg-item {
+  display: flex;
+  align-items: center;
+  margin-right: var(--sp-4);
+}
+.lg-item text {
+  font-size: var(--fs-mini);
+  font-weight: 300;
+  color: var(--c-text-2);
+}
+.lg-bar { width: 10rpx; height: 18rpx; border-radius: 4rpx; background: var(--c-primary); margin-right: 8rpx; }
+/* 体重柱用浅灰：不跟摄入的主色抢视线，也和 Y 轴灰字对应 */
+.lg-bar.w { background: #D8D8D5; }
+
+/* 左侧 Y 轴：固定，不参与横向滚动 */
+.ycol {
+  flex: 0 0 82rpx;
+}
+
+.yaxis {
+  display: flex;
+  flex-direction: column;
+  padding-right: 8rpx;
+  text-align: right;
+  box-sizing: border-box;
+}
+
+/* 摄入刻度用主色墨色，体重刻度用灰——颜色跟着图例走 */
+.yaxis .yv {
+  display: block;
+  font-size: 19rpx;
+  font-weight: 400;
+  line-height: 1;
+}
+.yaxis .yv.k { color: var(--c-primary-ink); }
+.yaxis .yv.w { color: #8F8A84; }
+.yaxis .yu { font-size: 15rpx; font-weight: 300; }
+.yaxis .yv.zero { font-size: 15rpx; font-weight: 300; color: var(--c-text-3); }
+
+.yaxis.yk {
+  height: 180rpx;
+  justify-content: space-between;
+}
+.yaxis.yw {
+  height: 160rpx;
+  justify-content: space-between;
+}
+
+/* 两条 Y 轴之间的分隔带：和右侧 .pgap 等高，分隔线贯穿到左边轴区 */
+.ygap {
+  height: 24rpx;
+  border-top: 1rpx solid var(--c-line);
+}
+
+.yblank { height: 40rpx; }
+
+.cs {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 内层：31 天 = 442.86%，一屏正好 7 天。宽度用百分比，避免 rpx 取整累积出接缝 */
+.cin {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+/* 两个图区之间的分隔带（在滚动内容里，跟着一起横向滚，垂直位置恒等于图区交界） */
+.pgap {
+  height: 24rpx;
+  border-top: 1rpx solid var(--c-line);
+}
+
+.plot {
+  display: flex;
+}
+.plot.k { height: 180rpx; }
+.plot.w { height: 160rpx; }
+
+.col {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.bwrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.bar {
+  width: 44%;
+  min-height: 4rpx;
+  background: var(--c-primary);
+  border-radius: var(--r-pill);
+}
+
+/* 体重柱：浅灰、比摄入柱窄一点，两个图区一眼能分开 */
+.bar.w {
+  width: 40%;
+  background: #D8D8D5;
+}
+
+.dates {
+  display: flex;
+  height: 40rpx;
+  align-items: center;
+}
+
+.dcol {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-size: 18rpx;
+  font-weight: 300;
+  color: var(--c-text-3);
+}
+
+.dcol.today {
+  color: var(--c-primary-ink);
+  font-weight: 500;
+}
+
+.charthint {
+  font-size: var(--fs-mini);
+  font-weight: 300;
+  color: var(--c-text-3);
+  margin-top: var(--sp-2);
+}
+
+/* ===== 当日明细抽屉 ===== */
+.dsheet {
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.dmac {
+  display: flex;
+  margin: var(--sp-4) 0;
+}
+
+.dm {
+  flex: 1;
+  text-align: center;
+}
+
+.dmv {
+  display: block;
+  font-size: var(--fs-h2);
+  font-weight: 500;
+  color: var(--c-text);
+}
+
+.dml {
+  display: block;
+  font-size: var(--fs-cap);
+  font-weight: 300;
+  color: var(--c-text-3);
+  margin-top: 2rpx;
+}
+
+.dlist {
+  max-height: 42vh;
+}
+
+.dmeal {
+  margin-top: var(--sp-3);
+}
+
+.dmh {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: var(--c-text-2);
+  padding-bottom: 6rpx;
+}
+
+.drow {
+  display: flex;
+  align-items: center;
+  padding: 10rpx 0;
+  border-bottom: 2rpx solid var(--c-line);
+}
+
+.drn {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-body);
+  color: var(--c-text);
+}
+
+.drg {
+  width: 110rpx;
+  text-align: right;
+  font-size: var(--fs-cap);
+  font-weight: 300;
+  color: var(--c-text-2);
+}
+
+.drk {
+  width: 132rpx;
+  text-align: right;
+  font-size: var(--fs-cap);
+  font-weight: 300;
+  color: var(--c-text-2);
+}
+
+.ddbtn {
+  margin-top: var(--sp-4);
+}
+
+/* ===== 分享图导出 ===== */
+.dd-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: var(--sp-4);
+}
+
+.dd-actions .ddbtn {
+  flex: 1;
+  margin-top: 0;
+}
+
+/* 离屏 canvas：移出可视区，仅用于绘制导出图 */
+.share-canvas {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 750px;
+  height: 1200px;
+  pointer-events: none;
+}
+
+/* 自定义 tabBar：原生栏不再占位，正文需自己留出底部空间（栏高 100rpx + 中央凸起按钮余量） */
+page {
+  padding-bottom: calc(120rpx + env(safe-area-inset-bottom));
+}

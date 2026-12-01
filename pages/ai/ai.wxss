@@ -1,0 +1,6 @@
+/* 全屏形态：只为对话面板提供视口高度，面板自身样式在 components/ai-chat 内 */
+.aiwrap {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}

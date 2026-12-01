@@ -1,0 +1,113 @@
+<view class="page">
+  <view class="delbar" wx:if="{{deleted}}">该食物已删除 · 保存后恢复到食物库</view>
+  <view class="card">
+    <view class="sec-title">{{ro ? '预置食材（只读）' : (isNew ? '新建食物' : '编辑食物')}}</view>
+    <view class="f">
+      <text class="fl">名称</text>
+      <input class="fi" type="text" value="{{f.name}}" bindinput="onName"
+             disabled="{{ro}}" cursor-spacing="16" placeholder="" />
+    </view>
+    <view class="f">
+      <text class="fl">分类</text>
+      <picker mode="selector" range="{{cats}}" value="{{catIdx}}" bindchange="onCat" disabled="{{ro}}">
+        <view class="fi pick">{{f.cat}}<text class="caret" wx:if="{{!ro}}">▾</text></view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="sec-title">每 100g 成分表<text class="sec-tip">决定克重换算结果</text></view>
+    <view class="grid4">
+      <!-- 第1个：能量 -->
+      <view class="t">
+        <text class="tl kj">能量</text>
+        <input class="ti" type="digit" value="{{f.kj}}" data-k="kj"
+               bindinput="onNum" bindblur="onNumBlur" bindconfirm="onNumBlur"
+               disabled="{{ro}}" placeholder="—" cursor-spacing="16" />
+        <text class="tu">kJ</text>
+      </view>
+      <!-- 第2个：蛋白质 -->
+      <view class="t">
+        <text class="tl p">蛋白质</text>
+        <input class="ti" type="digit" value="{{f.p}}" data-k="p"
+               bindinput="onNum" bindblur="onNumBlur" bindconfirm="onNumBlur"
+               disabled="{{ro}}" placeholder="—" cursor-spacing="16" />
+        <text class="tu">g</text>
+      </view>
+      <!-- 第3个：脂肪 -->
+      <view class="t">
+        <text class="tl fat">脂肪</text>
+        <input class="ti" type="digit" value="{{f.f}}" data-k="f"
+               bindinput="onNum" bindblur="onNumBlur" bindconfirm="onNumBlur"
+               disabled="{{ro}}" placeholder="—" cursor-spacing="16" />
+        <text class="tu">g</text>
+      </view>
+      <!-- 第4个：碳水化合物 -->
+      <view class="t">
+        <text class="tl c">碳水化合物</text>
+        <input class="ti" type="digit" value="{{f.c}}" data-k="c"
+               bindinput="onNum" bindblur="onNumBlur" bindconfirm="onNumBlur"
+               disabled="{{ro}}" placeholder="—" cursor-spacing="16" />
+        <text class="tu">g</text>
+      </view>
+    </view>
+
+    <view class="kcal-line">每 100g 约 <text class="kv">{{perKcal}}</text> kcal（{{energySrc === 'USDA' ? '直接取自 USDA' : (energySrc === '标签' ? '按标签能量折算' : '碳水×4＋蛋白×4＋脂肪×9')}}）</view>
+    <view class="srcline" wx:if="{{ro}}">数据来源：USDA FoodData Central（公有领域）· 每 100g</view>
+
+    <!-- 微量元素：默认收起 -->
+    <view class="exhead" bindtap="toggleExtra">
+      <text class="extitle">微量元素 / 其他成分</text>
+      <text class="excount" wx:if="{{extra.length}}">{{extra.length}} 项</text>
+      <text class="exarrow">{{extraOpen ? '收起 ▴' : '展开 ▾'}}</text>
+    </view>
+    <view class="exwrap" wx:if="{{extraOpen}}">
+      <view class="exrow" wx:for="{{extra}}" wx:key="index">
+        <input class="exn" value="{{item.n}}" data-i="{{index}}" data-k="n"
+               bindinput="onExtra" bindblur="onExtraBlur" bindconfirm="onExtraBlur"
+               disabled="{{ro}}" placeholder="名称 如 钠" cursor-spacing="16" />
+        <input class="exv" type="digit" value="{{item.v}}" data-i="{{index}}" data-k="v"
+               bindinput="onExtra" bindblur="onExtraBlur" bindconfirm="onExtraBlur"
+               disabled="{{ro}}" placeholder="数值" cursor-spacing="16" />
+        <input class="exu" value="{{item.u}}" data-i="{{index}}" data-k="u"
+               bindinput="onExtra" bindblur="onExtraBlur" bindconfirm="onExtraBlur"
+               disabled="{{ro}}" placeholder="单位" cursor-spacing="16" />
+        <view class="exdel" data-i="{{index}}" catchtap="delExtra" wx:if="{{!ro}}">✕</view>
+      </view>
+      <view class="exadd" bindtap="addExtra" wx:if="{{!ro}}">＋ 添加一项</view>
+      <view class="exhint" wx:if="{{!extra.length}}">{{ro ? '这条预置数据没有录入微量元素' : '包装上的钠、钙、膳食纤维这类填这里，也可以直接粘贴或拍照自动识别'}}</view>
+    </view>
+  </view>
+
+  <!-- 识别区：预置食材不需要 -->
+  <view class="card" wx:if="{{!ro}}">
+    <view class="sec-title">识别成分表<text class="sec-tip">粘贴文字 或 拍照识别</text></view>
+    <textarea class="ta" maxlength="-1" auto-height="{{false}}" placeholder="{{taPlaceholder}}"
+              value="{{raw}}" bindinput="onRaw" cursor-spacing="16" />
+    <view class="btn-row" style="margin-top:16rpx">
+      <view class="btn btn-ghost" bindtap="doParse">识别文字</view>
+      <view class="btn btn-main" bindtap="chooseAndOcr">拍照 / 选图识别</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="f">
+      <text class="fl">常见份量</text>
+      <input class="fi" type="text" value="{{f.tip}}" bindinput="onTip"
+             disabled="{{ro}}" cursor-spacing="16" placeholder="例如：1盒≈200g（决定默认克重）" />
+    </view>
+  </view>
+
+  <view class="acts">
+    <block wx:if="{{ro}}">
+      <button class="btn btn-main btn-block" bindtap="copyAsMine">复制为我的食物</button>
+      <view class="rohint">预置食材不可修改，复制一份就能按你的习惯调整</view>
+    </block>
+    <block wx:else>
+      <button class="btn btn-main btn-block" bindtap="save">保存</button>
+      <button class="btn btn-ghost btn-block" wx:if="{{!isNew}}" bindtap="del">删除这个食物</button>
+    </block>
+  </view>
+
+  <view class="pad"></view>
+</view>

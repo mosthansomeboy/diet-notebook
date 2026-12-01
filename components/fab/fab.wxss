@@ -1,0 +1,37 @@
+/* 悬浮球：fixed 全屏浮层，层级最高（低于弹层 .mask 的 200，弹层打开时由页面隐藏本球） */
+.fab {
+  position: fixed;
+  z-index: 90;
+  border-radius: 50%;
+  /* 与全局主色保持一致：--c-primary 填充 + 主色阴影 */
+  background: var(--c-primary, #E68A5E);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12rpx 32rpx rgba(230, 138, 94, 0.35);
+  transition: transform .18s ease;
+}
+
+/* 按压反馈：整体缩小 + 加号旋转 90°（设计稿动效，纯 CSS 实现） */
+.fab-hover {
+  transform: scale(.90);
+}
+
+.fab-hover .fab-icon {
+  transform: rotate(90deg);
+}
+
+/* 拖动中跟手，不加动画；松手吸附时才开过渡 */
+.fab-snap {
+  transition: left .18s ease, top .18s ease, transform .18s ease;
+}
+
+.fab-icon {
+  font-size: 56rpx;
+  line-height: 1;
+  font-weight: 300;
+  margin-top: -6rpx;
+  user-select: none;
+  transition: transform .18s ease;
+}

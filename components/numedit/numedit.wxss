@@ -1,0 +1,214 @@
+/* 底部抽屉 · 数字编辑
+   注意：本组件声明了自包含样式，但 CSS 变量是"继承值"不是"样式规则"，
+   不受样式隔离影响，所以仍能取到 app.wxss 里 page 上定义的令牌。
+   这里每个 var() 都带上兜底值，防止极老基础库取不到变量时颜色全透明。 */
+.nm-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, .35);
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+  box-sizing: border-box;
+  /* 键盘高度由 js 写在行内 padding-bottom，抽屉整体抬到键盘上方 */
+  animation: nmFade .18s ease both;
+}
+
+.nm-sheet {
+  width: 100%;
+  background: var(--c-card, #FFFFFF);
+  border-radius: var(--r-card, 48rpx) var(--r-card, 48rpx) 0 0;
+  padding: 20rpx var(--sp-4, 24rpx) calc(32rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  /* 内容高于可用空间时内部滚动，保证按钮永远可点 */
+  max-height: 100%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  animation: nmUp .26s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+/* 键盘弹出时安全区已被键盘占据，去掉多余内边距 */
+.nm-mask.kb-on .nm-sheet {
+  padding-bottom: 32rpx;
+}
+
+@keyframes nmFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes nmUp {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+.nm-bar {
+  width: 72rpx;
+  height: 8rpx;
+  border-radius: var(--r-pill, 999rpx);
+  background: var(--c-fill-2, #ECE7E0);
+  margin: 0 auto var(--sp-3, 16rpx);
+}
+
+.nm-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  text-align: center;
+  color: var(--c-text, #2B2118);
+}
+
+.nm-sub {
+  font-size: var(--fs-sub, 24rpx);
+  font-weight: 300;
+  color: var(--c-text-2, #8A7F76);
+  text-align: center;
+  margin-top: 6rpx;
+}
+
+.nm-inputline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-fill, #F3EFEA);
+  border-radius: var(--r-ctl, 32rpx);
+  padding: 8rpx 20rpx;
+  margin-top: var(--sp-4, 24rpx);
+}
+
+.nm-ipt {
+  flex: 1;
+  text-align: center;
+  font-size: 52rpx;
+  font-weight: 500;
+  color: var(--c-primary-ink, #B0602F);
+  height: 92rpx;
+  min-height: 92rpx;
+}
+
+.nm-unit {
+  font-size: var(--fs-body, 28rpx);
+  color: var(--c-text-2, #8A7F76);
+  font-weight: 400;
+  padding-left: 8rpx;
+}
+
+/* ===== text 模式（改名）：同一套抽屉，输入区换成左对齐正文 + 字数计数 ===== */
+.nm-inputline.text {
+  justify-content: flex-start;
+  padding: 0 var(--sp-4, 24rpx);
+}
+
+.nm-ipt.text {
+  text-align: left;
+  font-size: var(--fs-h3, 32rpx);
+  font-weight: 400;
+  color: var(--c-text, #2B2118);
+  height: 96rpx;
+  min-height: 96rpx;
+  padding-right: var(--sp-3, 16rpx);
+}
+
+/* 计数：到上限时转主色，提示「已经满了」而不是等系统拦住输入 */
+.nm-count {
+  flex: 0 0 auto;
+  font-size: var(--fs-cap, 22rpx);
+  font-weight: 300;
+  color: var(--c-text-3, #C4BAB1);
+  padding-left: var(--sp-3, 16rpx);
+  border-left: 1rpx solid var(--c-line, #F0ECE7);
+}
+
+.nm-count.full {
+  color: var(--c-primary-ink, #B0602F);
+}
+
+.nm-quickrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2, 12rpx);
+  margin-top: var(--sp-3, 16rpx);
+  justify-content: center;
+}
+
+.nm-quick {
+  background: var(--c-fill, #F3EFEA);
+  color: var(--c-text-2, #8A7F76);
+  font-size: 26rpx;
+  padding: 12rpx var(--sp-4, 24rpx);
+  border-radius: var(--r-pill, 999rpx);
+  transition: opacity .12s ease;
+}
+
+.nm-quick.on {
+  background: var(--c-primary-weak, rgba(230, 138, 94, .12));
+  color: var(--c-primary-ink, #B0602F);
+  font-weight: 500;
+}
+
+.nm-calc {
+  margin-top: var(--sp-4, 24rpx);
+  background: var(--c-fill, #F3EFEA);
+  border-radius: var(--r-ctl, 32rpx);
+  padding: 20rpx 10rpx;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.nm-cc {
+  width: 50%;
+  text-align: center;
+  font-size: var(--fs-sub, 24rpx);
+  font-weight: 300;
+  color: var(--c-text-2, #8A7F76);
+  line-height: 1.9;
+}
+
+.nm-cv {
+  color: var(--c-primary-ink, #B0602F);
+  font-weight: 500;
+  font-size: var(--fs-h3, 32rpx);
+}
+
+.nm-btns {
+  display: flex;
+  gap: var(--sp-3, 16rpx);
+  margin-top: var(--sp-5, 32rpx);
+}
+
+.nm-btn {
+  flex: 1;
+  height: 96rpx;
+  line-height: 96rpx;
+  text-align: center;
+  border-radius: var(--r-ctl, 32rpx);
+  font-size: 30rpx;
+  font-weight: 500;
+  transition: opacity .12s ease;
+}
+
+.nm-btn.ghost {
+  background: var(--c-fill, #F3EFEA);
+  color: var(--c-text, #2B2118);
+}
+
+.nm-btn.main {
+  background: var(--c-primary, #E68A5E);
+  color: #FFFFFF;
+}
+
+/* 次要操作：移除这条食物（可选的看得见的删除入口） */
+.nm-remove {
+  margin-top: var(--sp-3, 16rpx);
+  padding: 14rpx 0 4rpx;
+  text-align: center;
+  font-size: 26rpx;
+  font-weight: 300;
+  color: var(--c-text-3, #C4BAB1);
+}
+
+.nm-remove:active {
+  color: var(--c-primary-ink, #B0602F);
+}

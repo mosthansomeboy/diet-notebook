@@ -1,0 +1,39 @@
+<view class="nm-mask {{kb ? 'kb-on' : ''}}" wx:if="{{show}}" style="padding-bottom:{{kb}}px" bindtap="onCancel">
+  <view class="nm-sheet" catchtap="noop">
+    <view class="nm-bar"></view>
+
+    <view class="nm-title">{{title}}</view>
+    <view class="nm-sub" wx:if="{{sub}}">{{sub}}</view>
+
+    <!-- mode='digit' 走大号居中数字（体重、克重、目标）；mode='text' 走左对齐正文 + 字数计数（改名） -->
+    <view class="nm-inputline {{mode === 'text' ? 'text' : ''}}">
+      <input class="nm-ipt {{mode === 'text' ? 'text' : ''}}"
+             type="{{mode === 'text' ? 'text' : 'digit'}}"
+             value="{{inner}}" bindinput="onInput"
+             maxlength="{{mode === 'text' ? maxlen : 999}}"
+             focus="{{show}}" confirm-type="done" adjust-position="{{false}}" cursor-spacing="24"
+             placeholder="{{placeholder}}" />
+      <text class="nm-count {{len >= maxlen ? 'full' : ''}}" wx:if="{{mode === 'text'}}">{{len}}/{{maxlen}}</text>
+      <text class="nm-unit" wx:if="{{unit}}">{{unit}}</text>
+    </view>
+
+    <view class="nm-quickrow" wx:if="{{quicks.length}}">
+      <view class="nm-quick {{item == inner ? 'on' : ''}}" wx:for="{{quicks}}" wx:key="*this"
+            data-v="{{item}}" catchtap="tapQuick">{{item}}</view>
+    </view>
+
+    <view class="nm-calc" wx:if="{{result}}">
+      <view class="nm-cc">碳水 <text class="nm-cv">{{result.c}}</text> g</view>
+      <view class="nm-cc">蛋白 <text class="nm-cv">{{result.p}}</text> g</view>
+      <view class="nm-cc">脂肪 <text class="nm-cv">{{result.f}}</text> g</view>
+      <view class="nm-cc">热量 <text class="nm-cv">{{result.k}}</text> kcal</view>
+    </view>
+
+    <view class="nm-btns">
+      <view class="nm-btn ghost" catchtap="onCancel">取消</view>
+      <view class="nm-btn main" catchtap="onConfirm">{{okText || '确定'}}</view>
+    </view>
+
+    <view class="nm-remove" wx:if="{{removable}}" catchtap="onRemove">移除这条食物</view>
+  </view>
+</view>

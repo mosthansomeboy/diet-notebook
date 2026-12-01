@@ -1,0 +1,30 @@
+<view class="lg" style="padding-top:{{statusBar}}px">
+  <view class="lg-brand">
+    <view class="lg-logo"></view>
+    <view class="lg-title">食卡日记</view>
+    <view class="lg-sub">记录每一餐，看见每一点变化</view>
+  </view>
+  <view class="lg-form">
+    <!-- 头像外层容器，锁定正方形，防止被拉伸变椭圆 -->
+    <view class="lg-avatar-wrap">
+      <image class="lg-avatar" wx:if="{{avatarUrl}}" src="{{avatarUrl}}" mode="aspectFill" />
+      <view class="lg-empty" wx:else>＋</view>
+      <!-- 透明 button 只负责点击唤起，不参与头像布局：
+           image 的尺寸基准固定为外层 176rpx，避免 iOS 上 button 盒模型
+           把 image 挤回默认 320×240、只露出原图左上角一块 -->
+      <button class="lg-avatar-btn" open-type="chooseAvatar" bind:chooseavatar="onAvatar"></button>
+    </view>
+    <view class="lg-avatar-tip">{{avatarUrl ? '点头像可更换' : '点击选择头像'}}</view>
+
+    <view class="lg-field">
+      <input class="lg-input" type="nickname" value="{{nickname}}"
+             placeholder="输入或选择微信昵称" placeholder-class="lg-ph"
+             bindinput="onNick" />
+    </view>
+    <button class="btn btn-main btn-block lg-enter {{checking ? 'is-loading is-disabled' : ''}}" bindtap="enter">
+      {{checking ? '正在连接…' : '进入'}}
+    </button>
+    <view class="lg-skip" bindtap="skip">暂不登录，仅本机使用</view>
+  </view>
+  <view class="lg-foot">数据只属于你 · 可随时导出备份</view>
+</view>

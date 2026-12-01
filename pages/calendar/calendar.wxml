@@ -1,0 +1,189 @@
+<view class="page">
+
+  <view class="localbar" wx:if="{{authState === 'local'}}" bindtap="retryConnect">
+    <text class="localbar-dot"></text>
+    <text class="localbar-t">本地模式 · 数据只存本机</text>
+    <text class="localbar-a">重试连接</text>
+  </view>
+
+  <!-- 月份切换 -->
+  <view class="monthbar">
+    <view class="arrow" bindtap="prevMonth">‹</view>
+    <picker mode="date" fields="month" value="{{year}}-{{monthStr}}" bindchange="onMonthChange">
+      <view class="mtext">{{year}}年{{month}}月 ▾</view>
+    </picker>
+    <view class="arrow" bindtap="nextMonth">›</view>
+  </view>
+
+  <!-- 日历 -->
+  <view class="card">
+    <view class="wrow">
+      <view class="wcell" wx:for="{{wds}}" wx:key="*this">{{item}}</view>
+    </view>
+
+    <view class="ggrid">
+      <view class="gcell" wx:for="{{cells}}" wx:key="k">
+        <view wx:if="{{item.in}}"
+              class="day {{item.today ? 'today' : ''}} {{item.has ? 'has' : ''}} {{item.date == selected ? 'sel' : ''}} {{item.over ? 'over' : ''}} {{item.hasW ? 'hasw' : ''}}"
+              data-d="{{item.date}}" bindtap="tapBar">
+          <text class="dn">{{item.d}}</text>
+          <text class="dk" wx:if="{{item.has}}">{{item.kcal}}<text class="dku">kcal</text></text>
+        </view>
+      </view>
+    </view>
+
+    <view class="legend">
+      <text class="lg"><text class="lgdot ok"></text>达标</text>
+      <text class="lg"><text class="lgdot un"></text>超标</text>
+      <text class="lg"><text class="lgdot w"></text>称过体重</text>
+      <text class="lg">点某天看当天吃了什么</text>
+    </view>
+  </view>
+
+  <!-- ============ 摄入与体重：一屏 7 天，可左右拖动看整月 ============ -->
+  <view class="card">
+    <view class="sec-title">摄入与体重<text class="sec-tip">左右拖动看整月 · 点某天看明细</text></view>
+    <view class="winbar">可见 {{winText}}</view>
+
+    <!-- 图例：两个图区的颜色各自对应左边的 Y 轴，先看图例再看轴，不用猜哪行数字属于谁 -->
+    <view class="legend">
+      <view class="lg-item"><view class="lg-bar k"></view><text>摄入 kcal</text></view>
+      <view class="lg-item"><view class="lg-bar w"></view><text>体重 kg</text></view>
+    </view>
+
+    <view class="chartrow">
+      <!-- 左侧固定 Y 轴，不随横向滚动移动 -->
+      <view class="ycol">
+        <view class="yaxis yk">
+          <text class="yv k">{{ykMax}}<text class="yu"> kcal</text></text>
+          <text class="yv k">{{ykMid}}</text>
+          <text class="yv k zero">0 kcal</text>
+        </view>
+        <view class="ygap"></view>
+        <view class="yaxis yw">
+          <text class="yv w">{{wHiText}}<text class="yu" wx:if="{{wHiText}}"> kg</text></text>
+          <text class="yv w">{{wMidText}}</text>
+          <text class="yv w">{{wLoText}}</text>
+        </view>
+        <view class="yblank"></view>
+      </view>
+
+      <scroll-view class="cs" scroll-x enable-flex show-scrollbar="{{false}}"
+                   scroll-into-view="{{anchor}}" bindscroll="onScroll">
+        <view class="cin" style="width:{{innerW}}%">
+
+          <!-- 摄入柱 -->
+          <view class="plot k">
+            <view class="col" wx:for="{{days}}" wx:key="date" id="c{{item.date}}"
+                  data-d="{{item.date}}" bindtap="tapBar">
+              <view class="bwrap">
+                <view class="bar" style="height:{{kPct[index]}}%"></view>
+              </view>
+            </view>
+          </view>
+
+          <!-- 分隔带：把「摄入」和「体重」两条 Y 轴物理隔开 -->
+          <view class="pgap"></view>
+
+          <!-- 体重柱：只有称过的日子才画，没称就空着 -->
+          <view class="plot w">
+            <view class="col" wx:for="{{days}}" wx:key="date"
+                  data-d="{{item.date}}" bindtap="tapBar">
+              <view class="bwrap" wx:if="{{item.hasW}}">
+                <view class="bar w" style="height:{{wPct[index]}}%"></view>
+              </view>
+            </view>
+          </view>
+
+          <!-- 日期：两张图共用这一行 -->
+          <view class="dates">
+            <view class="dcol {{item.isToday ? 'today' : ''}}" wx:for="{{days}}" wx:key="date"
+                  data-d="{{item.date}}" bindtap="tapBar">{{item.d}}</view>
+          </view>
+
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="charthint">上：摄入热量　下：体重（柱越高越重，点某天看明细）</view>
+  </view>
+
+  <!-- 本月汇总 -->
+  <view class="card">
+    <view class="sec-title">{{month}}月汇总</view>
+    <view class="stat4">
+      <view class="st"><text class="sv">{{mStat.days}}</text><text class="sl">记录天数</text></view>
+      <view class="st"><text class="sv">{{mStat.avg}}</text><text class="sl">日均 kcal</text></view>
+      <view class="st"><text class="sv">{{mStat.ok}}</text><text class="sl">达标天数</text></view>
+      <view class="st"><text class="sv">{{mStat.avgC}}</text><text class="sl">日均碳水 g</text></view>
+    </view>
+    <view class="mac">
+      <text class="pill">日均蛋白 {{mStat.avgP}}g</text>
+      <text class="pill">日均脂肪 {{mStat.avgF}}g</text>
+      <text class="pill">总摄入 {{mStat.sum}} kcal</text>
+    </view>
+
+    <view class="divider"></view>
+
+    <view class="wline" wx:if="{{mStat.wCount > 0}}">
+      <text class="wlab">本月体重</text>
+      <text class="wval">{{mStat.wLast}} kg</text>
+      <text class="wchg {{mStat.wChg < 0 ? 'down' : (mStat.wChg > 0 ? 'up' : '')}}" wx:if="{{mStat.wCount > 1}}">{{mStat.wChg > 0 ? '↑' : (mStat.wChg < 0 ? '↓' : '—')}}{{mStat.wChgAbs}} kg</text>
+      <text class="wcnt">共 {{mStat.wCount}} 次</text>
+    </view>
+    <view class="wline" wx:else>
+      <text class="wlab">本月体重</text>
+      <text class="wcnt">暂无记录</text>
+    </view>
+  </view>
+
+  <!-- 年度总览：柱状图 -->
+  <view class="card">
+    <view class="sec-title">{{year}} 年总览<text class="sec-tip">柱高=月日均 kcal · 共 {{yStat.days}} 天</text></view>
+    <view class="ybar">
+      <view class="ybcol" wx:for="{{yStat.months}}" wx:key="m" data-m="{{item.m}}" bindtap="jumpMonth">
+        <text class="ybval" wx:if="{{item.days > 0}}">{{item.avg}}</text>
+        <view class="ybar-wrap"><view class="ybar-in" style="height:{{item.pct}}%"></view></view>
+        <text class="yblab">{{item.m}}</text>
+        <text class="ybday">{{item.days > 0 ? item.days + '天' : '-'}}</text>
+      </view>
+    </view>
+    <view class="legend"><text class="lg">点月份可直接跳到该月</text></view>
+  </view>
+
+  <view class="pad"></view>
+</view>
+
+<!-- ============ 当日明细抽屉 ============ -->
+<view class="mask" wx:if="{{dd.show}}" bindtap="closeDetail">
+  <view class="sheet dsheet" catchtap="noop">
+    <view class="sheet-title">{{dd.date}}</view>
+    <view class="sheet-sub">当天摄入 {{dd.kcal}} kcal</view>
+
+    <view class="dmac">
+      <view class="dm"><text class="dmv">{{dd.c}}</text><text class="dml">碳水 g</text></view>
+      <view class="dm"><text class="dmv">{{dd.p}}</text><text class="dml">蛋白 g</text></view>
+      <view class="dm"><text class="dmv">{{dd.f}}</text><text class="dml">脂肪 g</text></view>
+    </view>
+
+    <scroll-view scroll-y class="dlist">
+      <view class="dmeal" wx:for="{{dd.meals}}" wx:for-item="m" wx:key="type">
+        <view class="dmh">{{m.icon}} {{m.type}}</view>
+        <view class="drow" wx:for="{{m.list}}" wx:for-item="it" wx:key="name">
+          <text class="drn">{{it.name}}</text>
+          <text class="drg">{{it.g}}g</text>
+          <text class="drk">{{it.k}}kcal</text>
+        </view>
+      </view>
+      <view class="empty" wx:if="{{dd.meals.length === 0}}">这天没有记录</view>
+    </scroll-view>
+
+    <view class="dd-actions">
+      <view class="btn btn-main btn-block ddbtn" bindtap="saveDetailImage">保存为图片</view>
+      <view class="btn btn-ghost btn-block ddbtn" bindtap="goToday">去今日页记录这天</view>
+    </view>
+  </view>
+</view>
+
+<!-- 离屏 canvas：生成当日记录分享图（不显示在页面上） -->
+<canvas type="2d" id="shareCanvas" class="share-canvas"></canvas>

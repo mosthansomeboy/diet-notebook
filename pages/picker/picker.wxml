@@ -1,0 +1,81 @@
+<view class="page">
+
+  <!-- 搜索 -->
+  <view class="topbar">
+    <view class="searchbox">
+      <view class="sicon"></view>
+      <input class="sinput" type="text" confirm-type="search" placeholder="搜索食物，添加过的一搜就有"
+             value="{{kw}}" bindinput="onKw" />
+      <view class="sclear" wx:if="{{kw}}" bindtap="clearKw"></view>
+    </view>
+  </view>
+
+  <!-- 分类：搜索时有内容就隐藏，直接展示搜索结果 -->
+  <scroll-view class="filters" scroll-x="true" show-scrollbar="{{false}}" wx:if="{{!kw}}">
+    <view class="filter {{cur == item ? 'on' : ''}}" wx:for="{{cats}}" wx:key="*this"
+          data-c="{{item}}" bindtap="tapCat">{{item}}</view>
+  </scroll-view>
+
+  <view class="srctip">包装食品、外卖没有权威营养数据，点右下角悬浮球自己录入</view>
+
+  <!-- 列表：全部食物均可左滑删除、可编辑 -->
+  <view class="card list">
+    <swipe-cell wx:for="{{list}}" wx:key="id" name="{{item.id}}" active="{{swipeOpen}}"
+                bind:open="onSwipeOpen" bind:close="onSwipeClose" bind:del="onSwipeDel">
+      <view class="row" data-i="{{index}}" bindtap="tapFood">
+        <view class="rinfo">
+          <view class="rname-line">
+            <text class="rname">{{item.name}}</text>
+            <text class="rtag" wx:if="{{item.use > 0}}">用过{{item.use}}次</text>
+          </view>
+          <view class="rnut">每100g · 碳水 {{item.c}} / 蛋白 {{item.p}} / 脂肪 {{item.f}} · {{item.k}}kcal</view>
+          <view class="rtip" wx:if="{{item.tip}}">{{item.tip}}</view>
+        </view>
+        <view class="radd">＋</view>
+      </view>
+    </swipe-cell>
+
+    <view class="empty" wx:if="{{list.length == 0}}">
+      <block wx:if="{{kw}}">没有匹配「{{kw}}」的食物</block>
+      <block wx:else>还没有食物，先把成分表录进去</block>
+      <view class="empty-sub">点右下角悬浮球「＋」，录入每100g成分表后就能加进这一餐</view>
+    </view>
+  </view>
+
+  <view class="pad"></view>
+</view>
+
+<!-- 输入克重 → 自动算三大营养素 -->
+<view class="mask gram-mask {{kb ? 'kb-on' : ''}}" wx:if="{{gram.show}}" style="padding-bottom:{{kb}}px" bindtap="closeGram">
+  <view class="sheet gram-sheet" catchtap="noop">
+    <view class="gram-bar"></view>
+    <view class="sheet-title">{{gram.name}}</view>
+    <view class="sheet-sub">每100g：碳水 {{gram.c100}} · 蛋白 {{gram.p100}} · 脂肪 {{gram.f100}}</view>
+
+    <view class="input-line">
+      <input class="ipt" type="digit" value="{{gram.g}}" bindinput="onGramInput" focus="{{gram.show}}"
+             adjust-position="{{false}}" cursor-spacing="24" />
+      <text class="unit">g</text>
+    </view>
+
+    <view class="quick-row">
+      <view class="quick {{gram.g == item ? 'on' : ''}}" wx:for="{{gram.quicks}}" wx:key="*this"
+            data-v="{{item}}" catchtap="tapQuick">{{item}}g</view>
+    </view>
+
+    <view class="calc-card">
+      <view class="cc">碳水 <text class="cv">{{gram.c}}</text> g</view>
+      <view class="cc">蛋白 <text class="cv">{{gram.p}}</text> g</view>
+      <view class="cc">脂肪 <text class="cv">{{gram.f}}</text> g</view>
+      <view class="cc">热量 <text class="cv">{{gram.k}}</text> kcal</view>
+    </view>
+
+    <view class="btn-row" style="margin-top:28rpx">
+      <button class="btn btn-ghost" catchtap="closeGram">取消</button>
+      <button class="btn btn-main" catchtap="confirmGram">加入{{mealType}}</button>
+    </view>
+  </view>
+</view>
+
+<!-- 底部「完成」操作条已隐藏，新建统一走悬浮球 -->
+<fab show="{{!gram.show}}" />

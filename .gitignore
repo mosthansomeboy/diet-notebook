@@ -1,0 +1,22 @@
+# 依赖与构建产物
+node_modules/
+miniprogram_npm/
+
+# 本地私有配置
+project.private.config.json
+
+# IDE / 系统
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 临时与备份
+tmp/
+backups/
+*.log
+
+# Python（tools 下辅助脚本的缓存）
+__pycache__/
+*.pyc

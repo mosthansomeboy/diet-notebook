@@ -1,0 +1,40 @@
+<view class="pt-mask" wx:if="{{show}}" bindtap="onCancel">
+  <view class="pt-sheet" catchtap="noop">
+    <view class="pt-bar"></view>
+
+    <view class="pt-title">{{title}}</view>
+    <view class="pt-sub" wx:if="{{sub}}">{{sub}}</view>
+
+    <!-- 选中带在 picker-view 之下，文字压在带上；picker-view 自身透明，所以淡底能透出来 -->
+    <view class="pt-wheel">
+      <view class="pt-band"></view>
+      <picker-view class="pt-pick" indicator-style="height:64rpx;" value="{{pick}}" bindchange="onSlide">
+        <picker-view-column>
+          <view class="pt-item" wx:for="{{hours}}" wx:key="*this">{{item}}</view>
+        </picker-view-column>
+        <picker-view-column>
+          <view class="pt-item" wx:for="{{mins}}" wx:key="*this">{{item}}</view>
+        </picker-view-column>
+      </picker-view>
+      <view class="pt-sep">:</view>
+    </view>
+
+    <view class="pt-quicks">
+      <view class="pt-q {{item === timeStr ? 'on' : ''}}" wx:for="{{quicks}}" wx:key="*this"
+            data-v="{{item}}" catchtap="tapQuick">{{item}}</view>
+    </view>
+
+    <!-- 把「改完再弹一次问是否设默认」收进抽屉：保存时一次性提交 -->
+    <view class="pt-swrow" wx:if="{{defOn}}">
+      <view class="pt-swlab">设为每日默认<text class="pt-swsub">以后每天都用这个时间</text></view>
+      <view class="pt-sw {{on ? 'on' : ''}}" catchtap="toggle">
+        <view class="pt-knob"></view>
+      </view>
+    </view>
+
+    <view class="pt-btns">
+      <view class="pt-btn ghost" catchtap="onCancel">取消</view>
+      <view class="pt-btn main" catchtap="onConfirm">保存</view>
+    </view>
+  </view>
+</view>

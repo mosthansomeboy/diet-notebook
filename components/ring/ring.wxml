@@ -1,0 +1,8 @@
+<view class="ring">
+  <view class="ring-fill {{over ? 'over' : ''}} {{empty ? 'empty' : ''}}" style="--p:{{percent}}"></view>
+  <view class="ring-hole">
+    <text class="ring-num">{{empty ? '—' : value}}</text>
+    <text class="ring-unit" wx:if="{{unit}}">{{unit}}</text>
+    <text class="ring-unit" wx:else>千卡 · 今日</text>
+  </view>
+</view>

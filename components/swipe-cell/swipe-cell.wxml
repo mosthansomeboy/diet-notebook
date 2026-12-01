@@ -1,0 +1,19 @@
+<view class="sc-wrap">
+  <!-- 右侧删除区：内容层左移后露出（只读模式不渲染） -->
+  <view class="sc-actions" wx:if="{{!readonly}}" style="width:{{aw}}px">
+    <view class="sc-del" catchtap="onDel">删除</view>
+  </view>
+
+  <!-- 内容层 -->
+  <view class="sc-body {{dragging ? 'sc-nodrag' : ''}}" style="transform:translateX({{dx}}px)"
+        bindtouchstart="onStart" bindtouchmove="onMove"
+        bindtouchend="onEnd" bindtouchcancel="onEnd">
+    <slot />
+  </view>
+
+  <!-- 展开时盖一层：第一次点击只收起，不误触内容里的按钮；同时仍可右滑收回 -->
+  <view class="sc-cover {{dragging ? 'sc-nodrag' : ''}}" wx:if="{{dx < 0 || dragging}}" style="transform:translateX({{dx}}px)"
+        catchtap="onCoverTap"
+        bindtouchstart="onStart" bindtouchmove="onMove"
+        bindtouchend="onEnd" bindtouchcancel="onEnd"></view>
+</view>

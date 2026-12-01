@@ -1,0 +1,138 @@
+/* ===== 设置页 ===== */
+
+/* 行式表单：标签轻、数值重 */
+.prow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18rpx 0;
+  border-bottom: 2rpx solid var(--c-line);
+}
+
+.prow:last-child {
+  border-bottom: none;
+}
+
+.plab {
+  font-size: 26rpx;
+  font-weight: 300;
+  color: var(--c-text-2);
+}
+
+.pval {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: var(--c-text);
+  transition: opacity .12s ease;
+}
+
+.pval.ph {
+  color: var(--c-text-3);
+  font-weight: 300;
+}
+
+.pval:active {
+  opacity: .6;
+}
+
+.ppick {
+  max-width: 68%;
+  text-align: right;
+}
+
+.caret {
+  color: var(--c-text-3);
+  margin-left: 10rpx;
+  font-size: 26rpx;
+}
+
+/* 分段控件：单位 */
+.seg {
+  display: flex;
+  background: var(--c-fill);
+  border-radius: var(--r-ctl);
+  padding: 6rpx;
+}
+
+.seg-item {
+  flex: 1;
+  text-align: center;
+  height: 72rpx;
+  line-height: 72rpx;
+  border-radius: var(--r-ctl);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  color: var(--c-text-2);
+  transition: opacity .12s ease;
+}
+
+.seg-item.on {
+  background: var(--c-card);
+  color: var(--c-primary-ink);
+  font-weight: 600;
+  box-shadow: 0 2rpx 8rpx rgba(43, 33, 24, .06);
+}
+
+.seg-item:active {
+  opacity: .7;
+}
+
+/* 开关 */
+.switch {
+  width: 96rpx;
+  height: 56rpx;
+  border-radius: var(--r-pill);
+  background: var(--c-fill-2);
+  padding: 6rpx;
+  box-sizing: border-box;
+  transition: background .18s ease;
+}
+
+.switch.on {
+  background: var(--c-primary);
+}
+
+.switch-dot {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 2rpx 6rpx rgba(43, 33, 24, .18);
+  transition: transform .18s cubic-bezier(.2, .8, .2, 1);
+}
+
+.switch.on .switch-dot {
+  transform: translateX(40rpx);
+}
+
+.tip {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-cap);
+  font-weight: 300;
+  color: var(--c-text-3);
+  line-height: 1.7;
+}
+
+.btn-row {
+  display: flex;
+  gap: var(--sp-3);
+  margin-top: var(--sp-4);
+}
+
+.btn-row .btn {
+  flex: 1;
+}
+
+.school-input {
+  margin-top: var(--sp-3);
+  height: 88rpx;
+  background: var(--c-fill);
+  border-radius: var(--r-ctl);
+  padding: 0 var(--sp-4);
+  font-size: var(--fs-body);
+  color: var(--c-text);
+}
+
+.pad {
+  height: calc(48rpx + env(safe-area-inset-bottom));
+}

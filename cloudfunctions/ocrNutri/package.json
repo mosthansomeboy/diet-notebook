@@ -1,0 +1,10 @@
+{
+  "name": "ocrNutri",
+  "version": "1.0.0",
+  "description": "图片成分表 OCR：测试版固定返回文本，真实版调腾讯云文字识别",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest",
+    "tencentcloud-sdk-nodejs-ocr": "latest"
+  }
+}

@@ -1,0 +1,45 @@
+<view class="page">
+
+  <view class="card">
+    <view class="sec-title">{{type === 'json' ? '备份文件' : 'Excel 表格'}}</view>
+
+    <!-- 生成中 -->
+    <view class="state" wx:if="{{busy}}">
+      <view class="spinner"></view>
+      <view class="state-t">正在生成…</view>
+    </view>
+
+    <!-- 成功 -->
+    <block wx:elif="{{filePath}}">
+      <view class="okline">✓ 已生成</view>
+      <view class="fname">{{fileName}}</view>
+      <view class="fsize">{{fileSize}} · {{summary}}</view>
+      <view class="warn" wx:if="{{fallback}}">
+        表格库不可用，已降级为 CSV（Excel 也能打开，但小程序内不能预览）
+      </view>
+    </block>
+
+    <!-- 失败 -->
+    <block wx:else>
+      <view class="errline">生成失败</view>
+      <view class="errmsg">{{errMsg || '请稍后重试'}}</view>
+    </block>
+  </view>
+
+  <view class="acts" wx:if="{{filePath}}">
+    <button class="btn btn-block btn-main" wx:if="{{canPreview}}" bindtap="preview">预览表格</button>
+    <button class="btn btn-block btn-main btn-plain" bindtap="share" style="width: 354rpx; display: block; box-sizing: border-box; left: 0rpx; top: 0rpx">分享到微信</button>
+    <button class="btn btn-block btn-ghost" bindtap="back" style="width: 354rpx; display: block; box-sizing: border-box; left: 0rpx; top: 0rpx">返回</button>
+  </view>
+
+  <view class="about" wx:if="{{type === 'json'}}">
+    这份 JSON 文件包含你的全部记录、体重、自建食物与设置。
+    换手机或误删后，在「我的 → 从文件恢复」里选中它即可还原。
+  </view>
+
+  <view class="about" wx:elif="{{filePath}}">
+    表格含「明细 / 每日汇总 / 体重 / 食物库」工作表，可直接在 Excel / WPS 里打开。
+  </view>
+
+  <view class="pad"></view>
+</view>

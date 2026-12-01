@@ -1,0 +1,136 @@
+/* ===== 食物库页 ===== */
+
+/* 搜索栏 + 计数 + 分类栏：整体吸顶，下滑时固定在页面最上方 */
+.stick {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--c-bg);
+}
+
+.topbar {
+  padding: var(--sp-3) var(--sp-6) var(--sp-1);
+}
+
+
+.count {
+  font-size: var(--fs-cap);
+  font-weight: 300;
+  color: var(--c-text-3);
+  padding: 10rpx 6rpx 0;
+}
+
+.filters {
+  white-space: nowrap;
+  padding: var(--sp-1) var(--sp-4) var(--sp-3);
+}
+
+.filters .filter {
+  display: inline-block;
+}
+
+.list {
+  padding: 14rpx 22rpx 20rpx;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 4rpx;
+  background: transparent;
+  border-bottom: 2rpx solid var(--c-line);
+  transition: opacity .12s ease;
+}
+
+.row:active {
+  background: transparent;
+}
+
+.rinfo {
+  flex: 1;
+  min-width: 0;
+  padding-right: var(--sp-3);
+}
+
+.rname-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.rname {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: var(--c-text);
+}
+
+.rtag {
+  font-size: var(--fs-mini);
+  font-weight: 300;
+  color: var(--c-text-2);
+  background: var(--c-fill);
+  border-radius: var(--r-pill);
+  padding: 2rpx var(--sp-2);
+  margin-left: 10rpx;
+}
+
+.rtag.mine {
+  color: var(--c-primary-ink);
+  background: var(--c-primary-weak);
+}
+
+.rnut {
+  font-size: 23rpx;
+  font-weight: 300;
+  color: var(--c-text-2);
+  margin-top: 6rpx;
+}
+
+/* 三大营养素文字色：与成分表四宫格同一套降饱和色板 */
+.v {
+  font-weight: 500;
+  font-size: 25rpx;
+}
+.v.c { color: #E6A06E; }  /* 碳水 */
+.v.p { color: #C9827C; }  /* 蛋白 */
+.v.f { color: #A98BA8; }  /* 脂肪 */
+
+.rkcal {
+  flex: 0 0 auto;
+  text-align: right;
+}
+
+.kv {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--c-text);
+}
+
+.ku {
+  font-size: 19rpx;
+  font-weight: 300;
+  color: var(--c-text-3);
+  display: block;
+  margin-top: 2rpx;
+}
+
+/* 数据来源标注：列表末尾的细字说明，不抢列表视觉 */
+.srcline {
+  margin: var(--sp-4) var(--sp-6) 0;
+  font-size: var(--fs-mini);
+  font-weight: 300;
+  color: var(--c-text-3);
+  line-height: 1.7;
+}
+
+/* 底部留白：悬浮球贴边在两侧，底部只需常规安全区留白 */
+.pad {
+  height: 48rpx;
+  height: calc(48rpx + env(safe-area-inset-bottom));
+}
+
+/* 自定义 tabBar：原生栏不再占位，正文需自己留出底部空间（栏高 100rpx + 中央凸起按钮余量） */
+page {
+  padding-bottom: calc(120rpx + env(safe-area-inset-bottom));
+}

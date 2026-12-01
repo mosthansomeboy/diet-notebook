@@ -1,0 +1,53 @@
+<view class="page">
+  <!-- 搜索 + 计数 + 分类：整体吸顶，下滑时始终固定在页面最上方 -->
+  <view class="stick">
+    <view class="topbar">
+      <view class="searchbox">
+        <view class="sicon"></view>
+        <input class="sinput" type="text" confirm-type="search" placeholder="搜索食物"
+               value="{{kw}}" bindinput="onKw" />
+        <view class="sclear" wx:if="{{kw}}" bindtap="clearKw"></view>
+      </view>
+      <view class="count">共 {{total}} 种 · 每 100g</view>
+    </view>
+
+    <!-- 分类：搜索时有内容就隐藏，直接展示搜索结果 -->
+    <scroll-view class="filters" scroll-x="true" show-scrollbar="{{false}}" wx:if="{{!kw}}">
+      <view class="filter {{cur == item ? 'on' : ''}}" wx:for="{{cats}}" wx:key="*this"
+            data-c="{{item}}" bindtap="tapCat">{{item}}</view>
+    </scroll-view>
+  </view>
+
+  <view class="srctip">包装食品、外卖没有权威营养数据，点右下角悬浮球自己录入</view>
+
+  <view class="card list">
+    <swipe-cell wx:for="{{list}}" wx:key="id" name="{{item.id}}" active="{{swipeOpen}}"
+                bind:open="onSwipeOpen" bind:close="onSwipeClose" bind:del="onSwipeDel">
+      <view class="row" data-id="{{item.id}}" bindtap="openFood">
+        <view class="rinfo">
+          <view class="rname-line">
+            <text class="rname">{{item.name}}</text>
+            <text class="rtag" wx:if="{{item.use > 0}}">用过{{item.use}}次</text>
+          </view>
+          <view class="rnut">
+            每100g 碳水 <text class="v c">{{item.c}}</text> 蛋白 <text class="v p">{{item.p}}</text> 脂肪 <text class="v f">{{item.f}}</text>
+          </view>
+        </view>
+        <view class="rkcal">
+          <text class="kv">{{item.k}}</text>
+          <text class="ku">kcal/100g</text>
+        </view>
+      </view>
+    </swipe-cell>
+
+    <view class="empty" wx:if="{{list.length == 0}}">{{kw ? '没有匹配「' + kw + '」的食物' : '还没有食物，点右下角悬浮球新建'}}</view>
+  </view>
+
+  <!-- 数据来源：内置库两批数据分别是 USDA（公有领域）与《中国食物成分表》第 6 版的开源转写 -->
+  <view class="srcline">食物库数据来自 USDA FoodData Central 与《中国食物成分表 标准版（第 6 版）》常用条目（经开源项目 china-food-composition-data 转写），均为每 100g 可食部参考值</view>
+
+  <view class="pad"></view>
+</view>
+
+<!-- 新建食物悬浮球：常驻渲染（不依赖 kb，避免真机键盘监听异常导致丢失） -->
+<fab />

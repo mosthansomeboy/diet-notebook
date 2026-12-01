@@ -1,0 +1,291 @@
+/* ===== 页面基础 ===== */
+.page {
+  min-height: 100vh;
+  background: var(--c-bg);
+  padding: var(--sp-3) 0;
+  box-sizing: border-box;
+}
+
+/* 卡片与区块标题统一用 app.wxss 的全局定义。
+   原先这里覆盖了 .card（无阴影、下边距 16、内距 24）与 .sec-title（500），
+   导致本页和其它页观感不一致，已删除。 */
+
+/* ===== 表单行 ===== */
+.f {
+  display: flex;
+  align-items: center;
+  padding: var(--sp-4) 0;
+  border-bottom: 2rpx solid var(--c-line);
+}
+.f:last-child {
+  border-bottom: none;
+}
+
+.fl {
+  flex: 0 0 150rpx;
+  font-size: 26rpx;
+  font-weight: 300;
+  color: var(--c-text-2);
+}
+
+.fi {
+  flex: 1;
+  font-size: 32rpx;
+  font-weight: 500;
+  text-align: right;
+  color: var(--c-text);
+  min-height: 48rpx;
+}
+
+.pick {
+  font-weight: 500;
+}
+
+.caret {
+  color: var(--c-text-3);
+  margin-left: 10rpx;
+}
+
+/* ===== 每 100g 四宫格 ===== */
+.grid4 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+}
+
+.grid4 .t {
+  flex: none;
+  width: calc(50% - 7rpx);
+  box-sizing: border-box;
+}
+
+.t {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background: var(--c-bg);
+  border-radius: var(--r-card);
+  padding: var(--sp-3) var(--sp-1) 14rpx;
+  text-align: center;
+}
+
+.tl {
+  font-size: var(--fs-cap);
+  font-weight: 500;
+  display: block;
+  line-height: 1.4;
+}
+
+/* 四项各保留色相区分 */
+.tl.c   { color: #E6A06E; }  /* 碳水化合物 */
+.tl.p   { color: #C9827C; }  /* 蛋白质 */
+.tl.fat { color: #A98BA8; }  /* 脂肪 */
+.tl.kj  { color: #7FA6BF; }  /* 能量 */
+
+.ti {
+  font-size: 44rpx;
+  font-weight: 500;
+  text-align: center;
+  height: 70rpx;
+  min-height: 70rpx;
+  color: var(--c-text);
+  margin: 8rpx 0;
+}
+
+.tu {
+  font-size: var(--fs-mini);
+  font-weight: 300;
+  color: var(--c-text-3);
+}
+
+/* ===== 微量元素折叠区 ===== */
+.exhead {
+  display: flex;
+  align-items: center;
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-4);
+  border-top: 2rpx solid var(--c-line);
+  transition: opacity .12s ease;
+}
+
+.extitle {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: var(--c-text);
+}
+
+.excount {
+  font-size: var(--fs-cap);
+  font-weight: 300;
+  color: var(--c-primary-ink);
+  background: var(--c-primary-weak);
+  border-radius: var(--r-pill);
+  padding: 2rpx 14rpx;
+  margin-left: 10rpx;
+}
+
+.exarrow {
+  margin-left: auto;
+  font-size: var(--fs-sub);
+  font-weight: 300;
+  color: var(--c-text-2);
+}
+
+.exwrap {
+  margin-top: var(--sp-3);
+}
+
+.exrow {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-bottom: var(--sp-2);
+}
+
+.exn {
+  flex: 1.4;
+  background: var(--c-fill);
+  border-radius: var(--r-ctl);
+  padding: 0 var(--sp-3);
+  height: 72rpx;
+  font-size: 26rpx;
+  color: var(--c-text);
+}
+
+.exv {
+  flex: 1;
+  background: var(--c-fill);
+  border-radius: var(--r-ctl);
+  padding: 0 var(--sp-3);
+  height: 72rpx;
+  font-size: 26rpx;
+  text-align: center;
+  color: var(--c-text);
+}
+
+.exu {
+  flex: 0 0 110rpx;
+  background: var(--c-fill);
+  border-radius: var(--r-ctl);
+  padding: 0 10rpx;
+  height: 72rpx;
+  font-size: 26rpx;
+  text-align: center;
+  color: var(--c-text);
+}
+
+.exdel {
+  flex: 0 0 56rpx;
+  height: 56rpx;
+  line-height: 54rpx;
+  text-align: center;
+  color: var(--c-text-3);
+  font-size: 26rpx;
+}
+
+.exadd {
+  margin-top: var(--sp-1);
+  height: 72rpx;
+  line-height: 70rpx;
+  text-align: center;
+  border: 2rpx dashed var(--c-primary-line);
+  border-radius: var(--r-ctl);
+  font-size: 26rpx;
+  font-weight: 400;
+  color: var(--c-primary-ink);
+}
+
+.exhint {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-cap);
+  font-weight: 300;
+  color: var(--c-text-3);
+  line-height: 1.7;
+}
+
+/* ===== 千卡换算提示 ===== */
+.kcal-line {
+  text-align: center;
+  font-size: var(--fs-sub);
+  font-weight: 300;
+  color: var(--c-text-2);
+  margin-top: var(--sp-4);
+}
+
+.kv {
+  color: var(--c-primary-ink);
+  font-weight: 500;
+  font-size: var(--fs-h3);
+}
+
+.srcline {
+  text-align: center;
+  font-size: var(--fs-mini);
+  font-weight: 300;
+  color: var(--c-text-3);
+  margin-top: 8rpx;
+}
+
+/* ===== 识别文本框 ===== */
+.ta {
+  width: 100%;
+  box-sizing: border-box;
+  height: 200rpx;
+  background: var(--c-fill);
+  border-radius: var(--r-ctl);
+  padding: var(--sp-3);
+  font-size: 26rpx;
+  line-height: 1.7;
+  color: var(--c-text);
+}
+
+.btn-row {
+  display: flex;
+  gap: 16rpx;
+}
+
+.btn-row .btn {
+  flex: 1;
+  margin: 0;
+}
+
+/* ===== 底部按钮组 ===== */
+.acts {
+  padding: var(--sp-1) var(--sp-4) 0;
+}
+
+.acts .btn {
+  margin-bottom: var(--sp-3);
+}
+
+.acts .btn-ghost {
+  color: var(--c-over);
+}
+
+.rohint {
+  text-align: center;
+  font-size: var(--fs-cap);
+  font-weight: 300;
+  color: var(--c-text-3);
+  line-height: 1.7;
+  padding: var(--sp-3) var(--sp-4) 0;
+}
+
+/* ===== 底部安全区留白 ===== */
+.pad {
+  height: 48rpx;
+  height: calc(48rpx + env(safe-area-inset-bottom));
+}
+
+/* 已删除食物的提示条 */
+.delbar {
+  margin: var(--sp-4) var(--sp-4) 0;
+  padding: 18rpx 24rpx;
+  background: rgba(201, 82, 79, .10);
+  color: var(--c-over);
+  font-size: var(--fs-cap);
+  font-weight: 400;
+  border-radius: var(--r-card);
+  text-align: center;
+}

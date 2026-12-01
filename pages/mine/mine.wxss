@@ -1,0 +1,398 @@
+/* ===== 我的页 ===== */
+
+/* 用户卡：圆形头像 + 昵称，无描边，靠留白 */
+.idcard {
+  display: flex;
+  align-items: center;
+  margin-top: var(--sp-4);
+}
+
+.avatar-btn {
+  padding: 0;
+  background: transparent;
+  border: none;
+  line-height: 1;
+  width: 104rpx;
+  height: 104rpx;
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.avatar-btn::after {
+  border: none;
+}
+
+.avatar {
+  width: 104rpx;
+  height: 104rpx;
+  border-radius: 50%;
+  background: var(--c-fill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-empty {
+  color: var(--c-text-3);
+  font-size: 48rpx;
+  font-weight: 300;
+}
+
+.idinfo {
+  flex: 1;
+  margin-left: var(--sp-4);
+  min-width: 0;
+}
+
+.nickname {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: var(--c-text);
+  padding: 0;
+  min-height: 48rpx;
+}
+
+.nickname.ph {
+  color: var(--c-text-3);
+  font-weight: 400;
+}
+
+.idsub {
+  font-size: var(--fs-cap);
+  font-weight: 300;
+  color: var(--c-text-2);
+  margin-top: 4rpx;
+}
+
+/* 记录天数徽章 */
+.idbadge {
+  display: inline-block;
+  margin-top: 12rpx;
+  font-size: var(--fs-mini);
+  font-weight: 400;
+  color: var(--c-primary-ink);
+  background: var(--c-primary-weak);
+  border-radius: var(--r-pill);
+  padding: 4rpx 18rpx;
+}
+
+/* ===== 未登录入口（审核合规：登录由用户主动触发） ===== */
+.idcard-guest:active {
+  opacity: .7;
+}
+
+.guest-go {
+  flex: 0 0 auto;
+  font-size: var(--fs-sub);
+  font-weight: 500;
+  color: var(--c-primary-ink);
+}
+
+/* ===== 设置昵称抽屉（与 numedit 视觉一致） =====
+   层级 300：高于页面内容与 tabBar（500 以下不冲突，因为打开时 tabBar 已被遮罩盖住）；
+   全局 AI 抽屉为 600，二者不会同时打开（AI 抽屉会盖住 tabBar，无法再点开本抽屉） */
+.bs-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, .35);
+  z-index: 300;
+  display: flex;
+  align-items: flex-end;
+  box-sizing: border-box;
+  /* 键盘高度由 js 写在行内 padding-bottom，抽屉整体抬到键盘上方 */
+  animation: bsFade .18s ease both;
+}
+
+.bs-sheet {
+  width: 100%;
+  background: var(--c-card);
+  border-radius: var(--r-card) var(--r-card) 0 0;
+  padding: 20rpx var(--sp-4) calc(32rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  max-height: 100%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  animation: bsUp .26s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+/* 键盘弹出时安全区已被键盘占据 */
+.bs-mask.kb-on .bs-sheet {
+  padding-bottom: 32rpx;
+}
+
+@keyframes bsFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes bsUp {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+.bs-bar {
+  width: 72rpx;
+  height: 8rpx;
+  border-radius: var(--r-pill);
+  background: var(--c-fill-2);
+  margin: 0 auto var(--sp-3);
+}
+
+.bs-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  text-align: center;
+  color: var(--c-text);
+  margin-bottom: var(--sp-4);
+}
+
+.bs-input {
+  background: var(--c-fill);
+  border-radius: var(--r-ctl);
+  height: 92rpx;
+  min-height: 92rpx;
+  padding: 0 var(--sp-4);
+  font-size: var(--fs-h3);
+  text-align: center;
+  color: var(--c-text);
+}
+
+/* ===== 每日目标：四格彩卡（热量/碳水/蛋白/脂肪，点数字修改） ===== */
+.g4 {
+  display: flex;
+  gap: 14rpx;
+}
+
+.gcard {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  border-radius: var(--r-sm);
+  padding: 20rpx 6rpx 18rpx;
+  box-sizing: border-box;
+  transition: opacity .12s ease;
+}
+
+.gcard:active {
+  opacity: .7;
+}
+
+.gc-kcal { background: #FFF1E6; }
+.gc-carb { background: #FFF7E0; }
+.gc-pro  { background: #E8F0FF; }
+.gc-fat  { background: #F6F0E8; }
+
+.gv {
+  font-size: 40rpx;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--c-text);
+}
+
+.gl {
+  font-size: var(--fs-cap);
+  font-weight: 400;
+  color: var(--c-text-2);
+  margin-top: 4rpx;
+}
+
+.gu {
+  font-size: var(--fs-mini);
+  font-weight: 300;
+  color: var(--c-text-3);
+  margin-top: 2rpx;
+}
+
+.kcal-line {
+  text-align: center;
+  margin-top: var(--sp-4);
+  font-size: var(--fs-sub);
+  font-weight: 300;
+  color: var(--c-text-2);
+}
+
+.kv {
+  color: var(--c-primary-ink);
+  font-weight: 500;
+  font-size: var(--fs-h2);
+}
+
+
+/* ===== 减脂起始日 ===== */
+.pickrow {
+  text-align: center;
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  padding: 20rpx 0;
+  background: var(--c-fill);
+  border-radius: var(--r-ctl);
+  color: var(--c-text);
+  transition: opacity .12s ease;
+}
+
+.caret {
+  color: var(--c-text-3);
+  margin-left: 10rpx;
+}
+
+.hint {
+  text-align: center;
+  font-size: var(--fs-cap);
+  font-weight: 300;
+  color: var(--c-text-2);
+  margin-top: var(--sp-3);
+}
+
+/* ===== 云端同步状态 ===== */
+.syncrow {
+  display: flex;
+  align-items: center;
+  padding: var(--sp-1) 0 var(--sp-4);
+  font-size: var(--fs-cap);
+  font-weight: 300;
+  color: var(--c-text-2);
+}
+
+.syncdot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: var(--c-ok);
+  margin-right: 10rpx;
+  flex: 0 0 auto;
+}
+
+.syncrow.busy .syncdot    { background: #E6A06E; }
+.syncrow.dirty .syncdot   { background: var(--c-primary-ink); }
+.syncrow.offline .syncdot { background: var(--c-text-3); }
+
+.syncrow.busy .synctext    { color: #E6A06E; }
+.syncrow.dirty .synctext   { color: var(--c-primary-ink); }
+.syncrow.offline .synctext { color: var(--c-text-3); }
+
+/* ===== 底部说明 ===== */
+.about {
+  font-size: var(--fs-mini);
+  font-weight: 300;
+  color: var(--c-text-3);
+  line-height: 1.9;
+  padding: 0 var(--sp-6) var(--sp-4);
+}
+
+.pad {
+  height: calc(48rpx + env(safe-area-inset-bottom));
+}
+
+/* ===== 身体资料 ===== */
+.prow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18rpx 0;
+}
+
+.plab {
+  font-size: 26rpx;
+  font-weight: 300;
+  color: var(--c-text-2);
+}
+
+.pval {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: var(--c-text);
+  transition: opacity .12s ease;
+}
+
+.pval.ph {
+  color: var(--c-text-3);
+  font-weight: 300;
+}
+
+.pval:active {
+  opacity: .6;
+}
+
+/* picker 行：flex:1 撑满行宽 + 右对齐，保证「值」右边缘与普通行完全一致 */
+.ppick {
+  flex: 1;
+  text-align: right;
+}
+
+.body-sum {
+  display: flex;
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-4);
+  border-top: 2rpx solid var(--c-line);
+}
+
+.bs-item {
+  flex: 1;
+  text-align: center;
+}
+
+.bs-v {
+  display: block;
+  font-size: var(--fs-h2);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--c-text);
+}
+
+.bs-l {
+  display: block;
+  margin-top: 4rpx;
+  font-size: var(--fs-mini);
+  font-weight: 300;
+  color: var(--c-text-3);
+}
+
+.body-tip {
+  margin-top: var(--sp-4);
+  text-align: center;
+  font-size: var(--fs-cap);
+  font-weight: 300;
+  color: var(--c-text-3);
+}
+
+
+
+/* 同步状态右侧的「重新连接」 */
+.synctext {
+  flex: 1;
+}
+
+.synclink {
+  margin-left: 16rpx;
+  font-size: var(--fs-cap);
+  font-weight: 500;
+  color: var(--c-primary-ink);
+}
+
+.synclink:active {
+  opacity: .6;
+}
+
+/* 目标未设置时的入口 */
+.kcal-unset {
+  color: var(--c-primary-ink);
+  font-weight: 500;
+}
+
+.kcal-unset:active {
+  opacity: .6;
+}
+
+.logout {
+  width: auto;
+  margin: 0 var(--sp-4) var(--sp-4);
+}
+
+
+/* 自定义 tabBar：原生栏不再占位，正文需自己留出底部空间（栏高 100rpx + 中央凸起按钮余量） */
+page {
+  padding-bottom: calc(120rpx + env(safe-area-inset-bottom));
+}

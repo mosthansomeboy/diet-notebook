@@ -1,0 +1,158 @@
+<view class="page">
+  <!-- 微信身份（已登录：云端 / 本机模式） -->
+  <view class="card idcard" wx:if="{{authState !== 'guest'}}">
+    <button class="avatar-btn" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+      <image class="avatar" wx:if="{{profile.avatarUrl}}" src="{{profile.avatarUrl}}" mode="aspectFill" />
+      <view class="avatar avatar-empty" wx:else>＋</view>
+    </button>
+    <view class="idinfo">
+      <view class="nickname {{profile.nickname ? '' : 'ph'}}" bindtap="editNickname">
+        {{profile.nickname || '点击设置昵称'}}
+      </view>
+      <view class="idsub">{{authState === 'cloud' ? '云端同步已开启 · 数据只属于你' : '本机模式 · 数据只存本机'}}</view>
+      <view class="idbadge" wx:if="{{recordDays > 0}}">已记录 {{recordDays}} 天</view>
+    </view>
+  </view>
+
+  <!-- 微信身份（未登录：登录由用户主动触发，不强制） -->
+  <view class="card idcard idcard-guest" wx:else bindtap="goLogin">
+    <view class="avatar avatar-empty">＋</view>
+    <view class="idinfo">
+      <view class="nickname ph">未登录</view>
+      <view class="idsub">点击登录，开启云端备份与多设备同步</view>
+      <view class="idbadge">不登录也可本机使用</view>
+    </view>
+    <view class="guest-go">登录 ›</view>
+  </view>
+
+  <!-- 身体资料：只算BMI + 每日消耗 -->
+  <view class="card">
+    <view class="sec-title">身体资料<text class="sec-tip">点数字直接修改</text></view>
+    <view class="prow">
+      <text class="plab">性别</text>
+      <picker class="ppick" range="{{genderRange}}" value="{{genderIdx < 0 ? 0 : genderIdx}}" bindchange="onGenderChange">
+        <view class="pval {{user.gender ? '' : 'ph'}}">{{genderText}}<text class="caret">▾</text></view>
+      </picker>
+    </view>
+    <view class="prow">
+      <text class="plab">年龄</text>
+      <view class="pval {{user.age ? '' : 'ph'}}" data-field="age" bindtap="editBody">
+        {{user.age ? user.age + ' 岁' : '未设置'}}
+      </view>
+    </view>
+    <view class="prow">
+      <text class="plab">身高</text>
+      <view class="pval {{user.height ? '' : 'ph'}}" data-field="height" bindtap="editBody">
+        {{user.height ? user.height + ' cm' : '未设置'}}
+      </view>
+    </view>
+    <view class="prow">
+      <text class="plab">体重</text>
+      <view class="pval {{user.weight ? '' : 'ph'}}" data-field="weight" bindtap="editBody">
+        {{user.weight ? user.weight + ' kg' : '未设置'}}
+      </view>
+    </view>
+    <view class="prow">
+      <text class="plab">活动量</text>
+      <picker class="ppick" range="{{actLabels}}" value="{{actIdx < 0 ? 0 : actIdx}}" bindchange="onActChange">
+        <view class="pval {{user.activity ? '' : 'ph'}}">{{actText}}<text class="caret">▾</text></view>
+      </picker>
+    </view>
+
+    <view class="body-sum" wx:if="{{bmi}}">
+      <view class="bs-item">
+        <text class="bs-v">{{bmi}}</text>
+        <text class="bs-l">BMI</text>
+      </view>
+      <view class="bs-item">
+        <text class="bs-v">{{tdee}}</text>
+        <text class="bs-l">每日消耗 kcal</text>
+      </view>
+    </view>
+    <view class="body-tip" wx:else>补全性别、年龄、身高、体重、活动量后自动计算消耗</view>
+  </view>
+
+  <!-- 每日目标：完全手动设置 -->
+  <view class="card">
+    <view class="sec-title">每日目标<text class="sec-tip">手动设置 · 点数字修改</text></view>
+    <block wx:if="{{goalSet}}">
+      <view class="g4">
+        <view class="gcard gc-kcal">
+          <view class="gv" bindtap="editKcalGoal">{{kcalGoal}}</view>
+          <view class="gl">热量</view>
+          <view class="gu">kcal</view>
+        </view>
+        <view class="gcard gc-carb">
+          <view class="gv" data-key="carb" bindtap="editGoal">{{goal.carb}}</view>
+          <view class="gl">碳水</view>
+          <view class="gu">g</view>
+        </view>
+        <view class="gcard gc-pro">
+          <view class="gv" data-key="pro" bindtap="editGoal">{{goal.pro}}</view>
+          <view class="gl">蛋白</view>
+          <view class="gu">g</view>
+        </view>
+        <view class="gcard gc-fat">
+          <view class="gv" data-key="fat" bindtap="editGoal">{{goal.fat}}</view>
+          <view class="gl">脂肪</view>
+          <view class="gu">g</view>
+        </view>
+      </view>
+    </block>
+    <view class="kcal-line kcal-unset" wx:else bindtap="editKcalGoal">还没有目标 · 点这里手动设置</view>
+  </view>
+
+  <!-- 减脂周期 -->
+  <view class="card">
+    <view class="sec-title">肉身成圣起始日<text class="sec-tip">用于计算第几天</text></view>
+    <picker mode="date" value="{{startDate}}" bindchange="onStartChange">
+      <view class="pickrow">{{startDate}}<text class="caret">▾</text></view>
+    </picker>
+    <view class="hint" wx:if="{{fitDays > 0}}">今天是第 {{fitDays}} 天 · 第 {{weekNum}} 周</view>
+  </view>
+
+  <!-- 数据 -->
+  <view class="card">
+    <view class="sec-title">数据<text class="sec-tip">已记录 {{recordDays}} 天</text></view>
+    <view class="syncrow {{sync.state}}">
+      <text class="syncdot"></text>
+      <text class="synctext">{{sync.text}}</text>
+      <text class="synclink" wx:if="{{authState === 'local' || sync.state !== 'ok'}}" catchtap="retryConnect">重新连接</text>
+    </view>
+    <button class="btn btn-block btn-main btn-plain" bindtap="exportBackup">备份为文件</button>
+    <button class="btn btn-block btn-ghost" style="margin-top:16rpx" bindtap="importBackup">从文件恢复</button>
+    <button class="btn btn-block btn-ghost" style="margin-top:16rpx" bindtap="exportExcel">导出 Excel</button>
+    <button class="btn btn-block btn-ghost" style="margin-top:16rpx" bindtap="exportData">复制全年记录到剪贴板</button>
+    <button class="btn btn-block btn-ghost" style="margin-top:16rpx" bindtap="restorePreset">恢复默认食材</button>
+    <button class="btn btn-block btn-ghost" style="margin-top:16rpx" bindtap="clearFoods">清空食物库</button>
+    <button class="btn btn-block btn-ghost" style="margin-top:16rpx" bindtap="clearAll">清空全部记录</button>
+  </view>
+
+  <view class="about">
+    三大营养素按「每 100g 成分表 × 克重」换算，热量 = 碳水×4 + 蛋白×4 + 脂肪×9。
+    食物库完全由你自己录入，包装食品可以直接粘贴背面的营养成分表或拍照识别。
+  </view>
+
+  <button class="btn btn-block btn-ghost logout" wx:if="{{authState !== 'guest'}}" bindtap="logout">退出登录</button>
+  <view class="pad"></view>
+</view>
+
+<!-- 设置昵称（底部抽屉） -->
+<view class="bs-mask {{kb ? 'kb-on' : ''}}" wx:if="{{nick.show}}" style="padding-bottom:{{kb}}px" bindtap="closeNick">
+  <view class="bs-sheet" catchtap="noop">
+    <view class="bs-bar"></view>
+    <view class="bs-title">设置昵称</view>
+    <input class="bs-input" type="nickname" value="{{nick.draft}}" focus="{{nick.show}}"
+           adjust-position="{{false}}" cursor-spacing="24"
+           placeholder="输入或选择微信昵称" bindinput="onNickInput" />
+    <view class="btn-row" style="margin-top:28rpx">
+      <button class="btn btn-ghost" catchtap="closeNick">取消</button>
+      <button class="btn btn-main" catchtap="saveNick">确定</button>
+    </view>
+  </view>
+</view>
+
+<numedit show="{{ed.show}}" title="{{ed.title}}" sub="{{ed.sub}}"
+         value="{{ed.value}}" unit="{{ed.unit}}" quicks="{{ed.quicks}}"
+         result="{{ed.result}}" payload="{{ed.payload}}"
+         bind:input="onEdInput" bind:confirm="onEdConfirm" bind:cancel="onEdCancel" />

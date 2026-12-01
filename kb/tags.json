@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "note": "封闭词表。语料 front-matter 的 tags 只允许取 keys 里的中文标签；词表外的归 sink（其他），不得新增。新增需求走 version+1 评审，并同步重建索引与评测集。",
+  "sink": {
+    "zh": "其他",
+    "slug": "other",
+    "desc": "词表覆盖不到的通用性内容。命中该 sink 的 chunk 不参与 tag 软过滤的加分，只在无过滤时可能被召回。"
+  },
+  "tags": {
+    "减脂": { "slug": "weight-loss", "desc": "热量缺口、体重/体脂下降、减重期饮食策略" },
+    "增肌": { "slug": "muscle-gain", "desc": "热量盈余、肌肉合成、增重期饮食策略" },
+    "维持": { "slug": "maintenance", "desc": "体重维持期、日常均衡饮食" },
+    "蛋白": { "slug": "protein", "desc": "蛋白质来源、摄入量、氨基酸质量、消化吸收" },
+    "碳水": { "slug": "carb", "desc": "碳水化合物、主食、升糖、进食时机" },
+    "脂肪": { "slug": "fat", "desc": "脂肪与脂肪酸构成、烹调用油、必需脂肪酸" },
+    "膳食纤维": { "slug": "fiber", "desc": "膳食纤维、饱腹感、肠道健康、蔬果豆类" },
+    "热量": { "slug": "calorie", "desc": "能量单位换算、食物热量数值、总能量摄入" },
+    "外食": { "slug": "eating-out", "desc": "外卖、餐厅点餐、聚餐、便利店、旅行饮食" },
+    "训练前": { "slug": "pre-workout", "desc": "运动前加餐时机与配比、训练前补糖" },
+    "训练后": { "slug": "post-workout", "desc": "运动后恢复窗口、练后补充蛋白与碳水" },
+    "补剂": { "slug": "supplement", "desc": "蛋白粉、肌酸、咖啡因等运动营养补剂；不含药品推荐" },
+    "特殊人群": { "slug": "special-population", "desc": "孕产、哺乳、未成年、老年、素食者的营养注意事项" },
+    "慢病": { "slug": "chronic-disease", "desc": "超重/肥胖、血脂异常等与饮食相关的一般性知识；不涉及诊断与用药" },
+    "谣言辟谣": { "slug": "myth-busting", "desc": "常见饮食谣言的澄清（如晚上吃碳水必胖、局部减脂）" },
+    "计量与单位": { "slug": "units", "desc": "kcal/kJ、每 100g/每份、生重与熟重、可食部等口径" }
+  }
+}

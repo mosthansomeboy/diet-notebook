@@ -1,0 +1,79 @@
+/* 底部抽屉容器：mask + 把手 + 标题 + slot。
+   内容由页面渲染，页面 wxss 对 slot 生效；这里只管容器与进出场动效。
+   层级 600：必须高于自定义 tabBar（500）。原生 tabBar 属系统层、无法被覆盖，
+   这也是把 tabBar 改为自定义的直接原因。 */
+.sm-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(43, 33, 24, .45);
+  z-index: 600;
+  display: flex;
+  align-items: flex-end;
+  animation: smFade .2s ease both;
+  box-sizing: border-box;
+}
+
+.sm-sheet {
+  width: 100%;
+  background: #FFFFFF;
+  border-radius: 48rpx 48rpx 0 0;
+  padding: 12rpx 32rpx calc(32rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  max-height: 94vh;
+  display: flex;
+  flex-direction: column;
+  animation: smUp .26s cubic-bezier(.2, .8, .2, 1) both;
+  transition: height .26s ease;
+  overflow: hidden;
+}
+
+/* 纯容器形态：内容自带布局（如对话面板），去掉左右内距与底部留白 */
+.sm-sheet.is-bare {
+  padding: 12rpx 0 0;
+  background: #F7F5F2;
+}
+
+.sm-grab {
+  width: 72rpx;
+  height: 8rpx;
+  border-radius: 999rpx;
+  background: #ECE7E0;
+  margin: 0 auto 16rpx;
+  flex: 0 0 auto;
+}
+
+.is-bare .sm-grab {
+  margin-bottom: 12rpx;
+}
+
+.sm-head {
+  text-align: center;
+  margin-bottom: 24rpx;
+  flex: 0 0 auto;
+}
+
+.sm-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #2B2118;
+}
+
+.sm-sub {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  font-weight: 300;
+  color: #8A7F76;
+}
+
+@keyframes smFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes smUp {
+  from { transform: translateY(40rpx); }
+  to { transform: none; }
+}

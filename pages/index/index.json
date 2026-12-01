@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "今日饮食",
+  "usingComponents": {
+    "numedit": "/components/numedit/numedit",
+    "picktime": "/components/picktime/picktime",
+    "swipe-cell": "/components/swipe-cell/swipe-cell"
+  }
+}

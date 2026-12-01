@@ -1,0 +1,102 @@
+/* ===== 导出分包页 ===== */
+.state {
+  padding: 56rpx 0;
+  text-align: center;
+}
+
+.spinner {
+  width: 56rpx;
+  height: 56rpx;
+  margin: 0 auto var(--sp-4, 24rpx);
+  border: 6rpx solid var(--c-fill-2, #EAEAE7);
+  border-top-color: var(--c-primary, #E68A5E);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.state-t {
+  font-size: 26rpx;
+  font-weight: 300;
+  color: var(--c-text-2, #86868B);
+}
+
+.okline {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: var(--c-ok, #2E9E5B);
+  text-align: center;
+  padding-top: 10rpx;
+}
+
+.fname {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: var(--c-text, #1C1C1E);
+  text-align: center;
+  margin-top: 14rpx;
+  word-break: break-all;
+}
+
+.fsize {
+  font-size: 23rpx;
+  font-weight: 300;
+  color: var(--c-text-2, #86868B);
+  text-align: center;
+  margin-top: 8rpx;
+  line-height: 1.7;
+}
+
+/* 提示条：浅主色底 + 主色沉档文字，不用边框 */
+.warn {
+  margin-top: var(--sp-4, 24rpx);
+  background: var(--c-primary-weak, rgba(230, 138, 94, .12));
+  color: var(--c-primary-ink, #B0602F);
+  font-size: var(--fs-cap, 22rpx);
+  font-weight: 300;
+  line-height: 1.7;
+  padding: var(--sp-3, 16rpx) 20rpx;
+  border-radius: var(--r-ctl, 32rpx);
+}
+
+.errline {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: var(--c-over, #C9524F);
+  text-align: center;
+  padding-top: 10rpx;
+}
+
+.errmsg {
+  font-size: 23rpx;
+  font-weight: 300;
+  color: var(--c-text-2, #86868B);
+  text-align: center;
+  margin-top: var(--sp-2, 12rpx);
+  word-break: break-all;
+}
+
+.acts {
+  padding: 0 var(--sp-4, 24rpx);
+}
+
+.acts .btn {
+  margin-bottom: var(--sp-3, 16rpx);
+}
+
+.about {
+  font-size: var(--fs-mini, 20rpx);
+  font-weight: 300;
+  color: var(--c-text-3, #C7C7CC);
+  line-height: 1.9;
+  padding: var(--sp-1, 8rpx) 44rpx var(--sp-4, 24rpx);
+}
+
+/* 分包页不是 Tab 页，底部留白要带安全区 */
+.pad {
+  height: 48rpx;
+  height: calc(48rpx + env(safe-area-inset-bottom));
+}

@@ -1,0 +1,113 @@
+/* 自定义 TabBar：4 项 + 正中凸起 AI 按钮
+   层级 500：低于对话抽屉 600，高于页面内容
+
+   注意：自定义 tabBar 是独立渲染节点，不在 page 节点树内，app.wxss 里
+   page{} 上定义的 --c-* / --fs-* 变量继承不到这里。用了 var() 会静默失效
+   （背景变透明、字号回退默认），所以这里一律写字面值，不要换回变量。 */
+.tb {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 500;
+  background: #FFFFFF;
+  border-top: 1rpx solid #F0ECE7;
+  box-shadow: 0 -2rpx 12rpx rgba(43, 33, 24, .05);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.tb-row {
+  display: flex;
+  align-items: flex-end;
+  height: 104rpx;
+}
+
+.tb-i {
+  flex: 1 1 0;
+  height: 104rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  color: #86868B;
+}
+
+.tb-i.on {
+  color: #B0602F;
+  font-weight: 600;
+}
+
+/* 中间列：比其它项略宽，给圆形按钮留出左右空隙 */
+.tb-mid {
+  flex: 1.2 1 0;
+  height: 104rpx;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* 圆形按钮占 -24 ~ 62rpx，下方文字占 80 ~ 100rpx，中间留 18rpx 净空 */
+.tb-ai {
+  position: absolute;
+  top: -24rpx;
+  left: 50%;
+  margin-left: -43rpx;
+  width: 86rpx;
+  height: 86rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #F0A97E, #D97A49);
+  box-shadow: 0 10rpx 28rpx rgba(217, 122, 73, .36), 0 2rpx 6rpx rgba(43, 33, 24, .08);
+}
+
+.tb-ai-h {
+  transform: scale(.96);
+  opacity: .92;
+}
+
+.tb-ai-s {
+  font-size: 40rpx;
+  line-height: 1;
+  color: #FFFFFF;
+}
+
+.tb-ai-t {
+  position: absolute;
+  bottom: 4rpx;
+  font-size: 20rpx;
+  line-height: 1;
+  color: #86868B;
+}
+
+/* ---- 抽屉内容 ---- */
+.tb-drawer {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.tb-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32rpx 12rpx;
+  font-size: 22rpx;
+  color: #8A7F76;
+}
+
+.tb-full {
+  color: #B0602F;
+  padding: 4rpx 8rpx;
+}
+
+.tb-chat {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}

@@ -1,0 +1,14 @@
+<!-- 自带显隐：show=false 时不渲染遮罩，调用方可直接常驻挂载而不必包 wx:if -->
+<view class="sm-mask" wx:if="{{show}}" bindtap="onMask" catchtouchmove="stopMove" style="{{lift ? 'padding-bottom:' + lift + 'px;' : ''}}">
+  <view
+    class="sm-sheet {{bare ? 'is-bare' : ''}}"
+    catchtap="noop"
+    style="{{boxH ? 'height:' + boxH + 'px;' : ''}}{{dragY ? 'transform: translateY(' + dragY + 'px);' : ''}}">
+    <view class="sm-grab" bindtouchstart="onGrabStart" bindtouchmove="onGrabMove" bindtouchend="onGrabEnd"></view>
+    <view class="sm-head" wx:if="{{!bare && (title || sub)}}">
+      <view class="sm-title" wx:if="{{title}}">{{title}}</view>
+      <view class="sm-sub" wx:if="{{sub}}">{{sub}}</view>
+    </view>
+    <slot></slot>
+  </view>
+</view>

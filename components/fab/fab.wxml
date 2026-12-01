@@ -1,0 +1,10 @@
+<!-- 可拖动悬浮球：show=false 时仅隐藏，组件常驻不销毁 -->
+<view class="fab {{snap ? 'fab-snap' : ''}}" hidden="{{!show}}"
+      style="left: {{x}}px; top: {{y}}px; width: {{size}}rpx; height: {{size}}rpx;"
+      hover-class="fab-hover" hover-stay-time="120"
+      bindtouchstart="onTouchStart"
+      bindtouchmove="onTouchMove"
+      bindtouchend="onTouchEnd"
+      bindtap="onTap">
+  <text class="fab-icon">+</text>
+</view>

@@ -1,0 +1,187 @@
+/* ===== 添加食物页 ===== */
+
+/* 搜索栏 + 分类栏：整体吸顶，下滑时固定在页面最上方 */
+.stick {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--c-bg);
+}
+
+.topbar {
+  padding: var(--sp-3) var(--sp-6) var(--sp-1);
+}
+
+
+.filters {
+  white-space: nowrap;
+  padding: var(--sp-1) var(--sp-4) var(--sp-3);
+}
+
+.filters .filter {
+  display: inline-block;
+}
+
+.list {
+  padding: var(--sp-3) 22rpx var(--sp-4);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 4rpx;
+  border-bottom: 2rpx solid var(--c-line);
+  transition: opacity .12s ease;
+}
+
+.row:active {
+  background: transparent;
+}
+
+.rinfo {
+  flex: 1;
+  min-width: 0;
+  padding-right: var(--sp-3);
+}
+
+.rname-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.rname {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: var(--c-text);
+}
+
+.rtag {
+  font-size: var(--fs-mini);
+  font-weight: 300;
+  color: var(--c-text-2);
+  background: var(--c-fill);
+  border-radius: var(--r-pill);
+  padding: 2rpx var(--sp-2);
+  margin-left: 10rpx;
+}
+
+.rtag.mine {
+  color: var(--c-primary-ink);
+  background: var(--c-primary-weak);
+}
+
+.rnut {
+  font-size: 23rpx;
+  font-weight: 300;
+  color: var(--c-text-2);
+  margin-top: 4rpx;
+}
+
+.rtip {
+  font-size: 21rpx;
+  font-weight: 300;
+  color: var(--c-text-3);
+  margin-top: 2rpx;
+}
+
+.radd {
+  flex: 0 0 auto;
+  width: 60rpx;
+  height: 60rpx;
+  line-height: 58rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--c-primary-weak);
+  color: var(--c-primary-ink);
+  font-size: 34rpx;
+  font-weight: 500;
+  transition: opacity .12s ease;
+}
+
+.empty-sub {
+  font-size: 23rpx;
+  font-weight: 300;
+  color: var(--c-text-3);
+  margin-top: var(--sp-1);
+}
+
+/* ===== 克重抽屉 ===== */
+.ipt {
+  font-size: 52rpx;
+  font-weight: 500;
+  color: var(--c-primary-ink);
+  height: 92rpx;
+  min-height: 92rpx;
+}
+
+.calc-card {
+  margin-top: var(--sp-4);
+  background: var(--c-fill);
+  border-radius: var(--r-sm);
+  padding: 20rpx 10rpx;
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.cc {
+  width: 50%;
+  text-align: center;
+  font-size: var(--fs-sub);
+  font-weight: 300;
+  color: var(--c-text-2);
+  line-height: 1.9;
+}
+
+.cv {
+  color: var(--c-primary-ink);
+  font-weight: 500;
+  font-size: var(--fs-h3);
+}
+
+
+
+
+
+
+/* 底部留白：兜底值写在前，带安全区的值写在后 */
+.pad {
+  height: 160rpx;
+  height: calc(160rpx + env(safe-area-inset-bottom));
+}
+
+/* 克重弹窗：贴底抽屉 + 键盘高度补偿（只作用于这个弹窗，不动全局 .mask/.sheet） */
+.mask.gram-mask {
+  align-items: flex-end;
+  justify-content: flex-start;
+  box-sizing: border-box;
+}
+
+.sheet.gram-sheet {
+  border-radius: var(--r-card) var(--r-card) 0 0;
+  padding: 20rpx var(--sp-4) calc(32rpx + env(safe-area-inset-bottom));
+  max-height: 100%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  animation: gramUp .26s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.mask.gram-mask.kb-on .sheet.gram-sheet {
+  padding-bottom: 32rpx;
+}
+
+.gram-bar {
+  width: 72rpx;
+  height: 8rpx;
+  border-radius: var(--r-pill);
+  background: var(--c-fill-2);
+  margin: 0 auto var(--sp-3);
+}
+
+@keyframes gramUp {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}

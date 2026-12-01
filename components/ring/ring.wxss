@@ -1,0 +1,58 @@
+/* 进度环：conic-gradient 画扇形 + 内圈卡片色圆挖空，不用 SVG / canvas / mask。
+   极老内核不支持 conic-gradient 时第二条声明失效，保留整圈轨道，不破图。 */
+.ring {
+  position: relative;
+  width: 240rpx;
+  height: 240rpx;
+  border-radius: 50%;
+  background: var(--c-track);
+  flex: 0 0 auto;
+}
+
+.ring-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--c-track);
+  background: conic-gradient(var(--c-primary) calc(var(--p) * 1%), var(--c-track) 0);
+  transition: background .25s ease;
+}
+
+.ring-fill.over {
+  background: conic-gradient(var(--c-over) calc(var(--p) * 1%), var(--c-track) 0);
+}
+
+/* 无目标：整圈都是轨道 */
+.ring-fill.empty {
+  background: var(--c-track);
+}
+
+.ring-hole {
+  position: absolute;
+  inset: 14rpx;
+  border-radius: 50%;
+  background: var(--c-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring-num {
+  font-size: 60rpx;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--c-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.ring-num.empty {
+  color: var(--c-text-3);
+}
+
+.ring-unit {
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  font-weight: 300;
+  color: var(--c-text-2);
+}

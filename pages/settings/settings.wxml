@@ -1,0 +1,130 @@
+<view class="page">
+
+  <!-- ============ 个人资料 ============ -->
+  <view class="card">
+    <view class="sec-title">个人资料<text class="sec-tip">点数字直接修改</text></view>
+
+    <view class="prow">
+      <text class="plab">性别</text>
+      <picker class="ppick" range="{{genderRange}}" value="{{genderIdx < 0 ? 0 : genderIdx}}" bindchange="onGenderChange">
+        <view class="pval {{user.gender ? '' : 'ph'}}">{{genderText}}<text class="caret">▾</text></view>
+      </picker>
+    </view>
+
+    <view class="prow">
+      <text class="plab">年龄</text>
+      <view class="pval {{user.age ? '' : 'ph'}}" data-field="age" bindtap="editNum">
+        {{user.age ? user.age + ' 岁' : '未设置'}}
+      </view>
+    </view>
+
+    <view class="prow">
+      <text class="plab">身高</text>
+      <view class="pval {{user.height ? '' : 'ph'}}" data-field="height" bindtap="editNum">
+        {{user.height ? user.height + ' cm' : '未设置'}}
+      </view>
+    </view>
+
+    <view class="prow">
+      <text class="plab">体重</text>
+      <view class="pval {{user.weight ? '' : 'ph'}}" data-field="weight" bindtap="editNum">
+        {{weightText}}
+      </view>
+    </view>
+
+    <view class="prow">
+      <text class="plab">体脂率</text>
+      <view class="pval {{user.bodyFat ? '' : 'ph'}}" data-field="bodyFat" bindtap="editNum">
+        {{user.bodyFat ? user.bodyFat + ' %' : '未设置'}}
+      </view>
+    </view>
+
+    <view class="prow">
+      <text class="plab">学校 / 单位</text>
+      <view class="pval {{user.school ? '' : 'ph'}}" bindtap="editSchool">
+        {{user.school || '未设置'}}
+      </view>
+    </view>
+
+    <view class="prow">
+      <text class="plab">活动量</text>
+      <picker class="ppick" range="{{actLabels}}" value="{{actIdx < 0 ? 0 : actIdx}}" bindchange="onActChange">
+        <view class="pval {{user.activity ? '' : 'ph'}}">{{actText}}<text class="caret">▾</text></view>
+      </picker>
+    </view>
+
+    <view class="prow">
+      <text class="plab">减脂起始日</text>
+      <picker mode="date" value="{{startDate}}" bindchange="onStartChange">
+        <view class="pval">{{startDate}}<text class="caret">▾</text></view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- ============ 单位 ============ -->
+  <view class="card">
+    <view class="sec-title">单位<text class="sec-tip">只影响显示，数据仍按公斤保存</text></view>
+    <view class="seg">
+      <view class="seg-item {{unitLabel === 'kg' ? 'on' : ''}}" data-v="kg" bindtap="setUnit">公斤 kg</view>
+      <view class="seg-item {{unitLabel === 'jin' ? 'on' : ''}}" data-v="jin" bindtap="setUnit">斤</view>
+    </view>
+  </view>
+
+  <!-- ============ 提醒 ============ -->
+  <view class="card">
+    <view class="sec-title">提醒<text class="sec-tip">只在打开小程序时判断一次</text></view>
+    <view class="prow">
+      <text class="plab">每日记录提醒</text>
+      <view class="switch {{user.reminderOn ? 'on' : ''}}" bindtap="toggleReminder">
+        <view class="switch-dot"></view>
+      </view>
+    </view>
+    <view class="prow" wx:if="{{user.reminderOn}}">
+      <text class="plab">提醒时间</text>
+      <picker mode="time" value="{{user.reminderTime || '12:00'}}" bindchange="onTimeChange">
+        <view class="pval">{{user.reminderTime || '点此设置'}}<text class="caret">▾</text></view>
+      </picker>
+    </view>
+    <view class="tip">到点且今天还没有记录时，首页顶部会出现一次提示</view>
+  </view>
+
+  <!-- ============ 外观 ============ -->
+  <view class="card">
+    <view class="sec-title">外观<text class="sec-tip">深色暂未开放</text></view>
+    <view class="prow">
+      <text class="plab">主题</text>
+      <view class="pval ph">浅色（唯一）</view>
+    </view>
+  </view>
+
+  <!-- ============ 同步与目标 ============ -->
+  <view class="card">
+    <view class="sec-title">数据与目标</view>
+    <view class="prow">
+      <text class="plab">同步状态</text>
+      <view class="pval {{sync.state === 'ok' ? '' : 'ph'}}">{{sync.text}}</view>
+    </view>
+    <view class="btn-row">
+      <button class="btn btn-ghost" catchtap="retryConnect">重新连接</button>
+      <button class="btn btn-main" bindtap="recalc">按资料重算目标</button>
+    </view>
+    <view class="tip">「按资料重算」会用基础代谢 × 活动系数 − 400 千卡覆盖当前目标</view>
+  </view>
+
+  <view class="pad"></view>
+</view>
+
+<!-- 学校 / 单位：底部抽屉输入 -->
+<sheet wx:if="{{schoolSheet.show}}" title="学校 / 单位" sub="会显示在我的页副标题里" bind:close="closeSchool">
+  <input class="school-input" type="text" value="{{schoolSheet.draft}}" focus="{{schoolSheet.show}}"
+         placeholder="如：中原科技大学" bindinput="onSchoolInput" />
+  <view class="btn-row" style="margin-top:28rpx">
+    <button class="btn btn-ghost" catchtap="closeSchool">取消</button>
+    <button class="btn btn-main" bindtap="saveSchool">保存</button>
+  </view>
+</sheet>
+
+<numedit show="{{ed.show}}" title="{{ed.title}}" sub="{{ed.sub}}"
+       value="{{ed.value}}" unit="{{ed.unit}}" quicks="{{ed.quicks}}"
+       result="{{ed.result}}" payload="{{ed.payload}}"
+       bind:input="onEdInput" bind:confirm="onEdConfirm" bind:cancel="onEdCancel" />

@@ -1,0 +1,170 @@
+<view class="page">
+
+  <!-- ============ 日期条：点中间可改日期，周几自动跟随 ============ -->
+  <view class="datebar">
+    <view class="arrow" bindtap="prevDay">‹</view>
+    <picker mode="date" value="{{date}}" bindchange="onDateChange">
+      <view class="datebox">
+        <text class="dmain">{{dateMd}}</text>
+        <text class="dsub">{{dowName}} · {{year}}年</text>
+      </view>
+    </picker>
+    <view class="arrow" bindtap="nextDay">›</view>
+  </view>
+
+  <!-- ============ 本地模式提示（云端不可用时） ============ -->
+  <view class="localbar" wx:if="{{authState === 'local'}}" bindtap="retryConnect">
+    <text class="localbar-dot"></text>
+    <text class="localbar-t">本地模式 · 数据只存本机</text>
+    <text class="localbar-a">重试连接</text>
+  </view>
+
+  <!-- ============ 今日摄入 + 三大营养素 ============ -->
+  <view class="card sum">
+    <view class="sum-head">
+      <view class="sum-k">今日摄入</view>
+      <view class="sum-kcal">
+        <text class="n {{overKcal ? 'over' : ''}}">{{today.kcal}}</text>
+        <text class="u">kcal</text>
+      </view>
+      <view class="sum-sub" wx:if="{{goalSet}}">
+        <text>目标 {{kcalGoal}}</text>
+        <text class="sum-left {{overKcal ? 'over' : ''}}">{{leftText}}</text>
+      </view>
+      <view class="sum-sub sum-unset" wx:else>还没有设置目标</view>
+      <view class="bar sum-bar" wx:if="{{goalSet}}" style="height: 37rpx; display: block; box-sizing: border-box">
+        <view class="bar-in {{overKcal ? 'over' : ''}}" style="width:{{kcalPct}}%"></view>
+      </view>
+    </view>
+
+    <block wx:if="{{goalSet}}">
+      <view class="sum-row" wx:for="{{bars}}" wx:key="key" style="height: 35rpx; display: flex; box-sizing: border-box">
+        <text class="sum-rl">{{item.label}}</text>
+        <view class="bar sum-rbar" style="height: 35rpx; display: block; box-sizing: border-box">
+          <view class="bar-in c-{{item.key}} {{item.over ? 'over' : ''}}" style="width:{{item.pct}}%"></view>
+        </view>
+        <text class="sum-rv {{item.over ? 'over' : ''}}">{{item.v}} / {{item.goal}}g</text>
+      </view>
+      <view class="sum-src" wx:if="{{goalSrc === 'auto'}}">按身体资料自动计算</view>
+      <view class="sum-src" wx:else>目标为手动设置</view>
+    </block>
+
+    <view class="sum-empty" wx:else bindtap="goProfile">
+      <text class="sum-empty-t">去设置目标</text>
+      <text class="sum-empty-a">›</text>
+    </view>
+
+    <view class="sum-tip" wx:if="{{fitDays > 0}}">第 {{fitDays}} 天 · 第 {{weekNum}} 周</view>
+  </view>
+
+  <!-- ============ 每日体重：点数字即改 ============ -->
+  <view class="card">
+    <view class="sec-title">今日体重<text class="sec-tip">点数字直接修改</text></view>
+    <view class="wrow">
+      <view class="wnum" bindtap="editWeight">
+        <block wx:if="{{weight !== null}}">{{weight}}<text class="wu">kg</text><text class="wdiff {{weightDiff.dir}}" wx:if="{{weightDiff}}">{{weightDiff.text}}</text><text class="wcmplab" wx:if="{{weightDiff}}">较 {{weightCmpDate}}</text></block>
+        <text class="wempty" wx:else>点击记录今日体重</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ============ 三餐：点右上角时间即可改 ============ -->
+  <view class="meal" wx:for="{{mainMeals}}" wx:for-item="m" wx:key="id">
+    <view class="mhead">
+      <view class="mleft">
+        <view class="micon {{m.cls}}">{{m.icon}}</view>
+        <text class="mname">{{m.type}}</text>
+        <text class="mtag" wx:if="{{m.defTime !== m.time}}">默认 {{m.defTime}}</text>
+      </view>
+      <view class="mtime" data-id="{{m.id}}" bindtap="openTime">{{m.time}}</view>
+    </view>
+
+    <view class="flist" wx:if="{{m.items.length > 0}}">
+      <swipe-cell wx:for="{{m.items}}" wx:for-item="f" wx:for-index="fi" wx:key="key"
+                  name="{{f.key}}" active="{{swipeOpen}}"
+                  bind:open="onSwipeOpen" bind:close="onSwipeClose" bind:del="onSwipeDel">
+        <view class="frow" bindlongpress="askDelete" data-mi="{{m.mi}}" data-fi="{{fi}}">
+          <view class="finfo">
+            <text class="fname" data-fid="{{f.fid}}" bindtap="openFood">{{f.name}}</text>
+            <text class="fnut">碳 {{f.c}} · 蛋 {{f.p}} · 脂 {{f.f}} · {{f.kcal}}kcal</text>
+          </view>
+          <view class="fgram" data-mi="{{m.mi}}" data-fi="{{fi}}" bindtap="editGram">
+            {{f.g}}<text class="gu">g</text>
+          </view>
+        </view>
+      </swipe-cell>
+    </view>
+
+    <view class="msum" wx:if="{{m.items.length > 0}}">
+      <text class="pill">碳水 {{m.sc}}g</text>
+      <text class="pill">蛋白 {{m.sp}}g</text>
+      <text class="pill">脂肪 {{m.sf}}g</text>
+      <text class="pill hl">{{m.sk}} kcal</text>
+    </view>
+
+    <view class="addf" data-id="{{m.id}}" data-name="{{m.type}}" bindtap="goPick">＋ 添加食物</view>
+  </view>
+
+  <!-- ============ 加餐：每天可新增任意多顿，可改名，长按标题行删除 ============ -->
+  <view class="sect">
+    <text class="sec-title">加餐</text>
+    <text class="sec-tip">每天可加任意多顿，点名字改名，长按标题删除</text>
+  </view>
+
+  <view class="meal" wx:for="{{snacks}}" wx:for-item="m" wx:key="id">
+    <view class="mhead" data-id="{{m.id}}" bindlongpress="removeSnack">
+      <view class="mleft">
+        <view class="micon {{m.cls}}">{{m.icon}}</view>
+        <view class="mnamebox" data-id="{{m.id}}" bindtap="renameSnack">
+          <text class="mname">{{m.type}}</text>
+          <text class="mrename">改名</text>
+        </view>
+      </view>
+      <view class="mright">
+        <view class="mtime" data-id="{{m.id}}" bindtap="openTime">{{m.time}}</view>
+      </view>
+    </view>
+
+    <view class="flist" wx:if="{{m.items.length > 0}}">
+      <swipe-cell wx:for="{{m.items}}" wx:for-item="f" wx:for-index="fi" wx:key="key"
+                  name="{{f.key}}" active="{{swipeOpen}}"
+                  bind:open="onSwipeOpen" bind:close="onSwipeClose" bind:del="onSwipeDel">
+        <view class="frow" bindlongpress="askDelete" data-mi="{{m.mi}}" data-fi="{{fi}}">
+          <view class="finfo">
+            <text class="fname" data-fid="{{f.fid}}" bindtap="openFood">{{f.name}}</text>
+            <text class="fnut">碳 {{f.c}} · 蛋 {{f.p}} · 脂 {{f.f}} · {{f.kcal}}kcal</text>
+          </view>
+          <view class="fgram" data-mi="{{m.mi}}" data-fi="{{fi}}" bindtap="editGram">
+            {{f.g}}<text class="gu">g</text>
+          </view>
+        </view>
+      </swipe-cell>
+    </view>
+
+    <view class="msum" wx:if="{{m.items.length > 0}}">
+      <text class="pill">碳水 {{m.sc}}g</text>
+      <text class="pill">蛋白 {{m.sp}}g</text>
+      <text class="pill">脂肪 {{m.sf}}g</text>
+      <text class="pill hl">{{m.sk}} kcal</text>
+    </view>
+
+    <view class="addf" data-id="{{m.id}}" data-name="{{m.type}}" bindtap="goPick">＋ 添加食物</view>
+  </view>
+
+  <view class="addsnack" hover-class="addsnack-on" bindtap="addSnack">＋ 新增加餐</view>
+
+  <view class="tipbar">点时间改用餐时间 · 点克重改份量 · 点食物名改成分表 · 左滑或长按删除食物 · 长按加餐标题删除加餐</view>
+</view>
+
+<numedit show="{{ed.show}}" title="{{ed.title}}" sub="{{ed.sub}}"
+         value="{{ed.value}}" unit="{{ed.unit}}" quicks="{{ed.quicks}}"
+         result="{{ed.result}}" payload="{{ed.payload}}" removable="{{ed.removable}}"
+         placeholder="{{ed.mode === 'text' ? '' : '0'}}"
+         mode="{{ed.mode}}" maxlen="{{ed.maxlen}}" ok-text="{{ed.okText}}"
+         bind:input="onEdInput" bind:confirm="onEdConfirm" bind:cancel="onEdCancel"
+         bind:remove="onEdRemove" />
+
+<!-- 改餐次时间：自绘双列滚轮，和体重抽屉同一套视觉 -->
+<picktime show="{{ts.show}}" title="{{ts.title}}" sub="{{ts.sub}}" value="{{ts.value}}"
+          def-on="{{ts.defOn}}" def-default="{{ts.defDefault}}"
+          bind:confirm="onTimeConfirm" bind:cancel="onTimeCancel" />

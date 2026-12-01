@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "设置",
+  "usingComponents": {
+    "numedit": "/components/numedit/numedit",
+    "sheet": "/components/sheet/sheet"
+  }
+}

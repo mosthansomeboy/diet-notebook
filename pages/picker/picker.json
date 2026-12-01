@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "添加食物",
+  "usingComponents": {
+    "fab": "/components/fab/fab",
+    "swipe-cell": "/components/swipe-cell/swipe-cell"
+  }
+}

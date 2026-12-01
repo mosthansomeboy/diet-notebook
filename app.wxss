@@ -1,0 +1,470 @@
+/* ==========================================================================
+   设计令牌（Design Tokens）· iOS 原生风格
+   --------------------------------------------------------------------------
+   注意：变量必须挂在 page 选择器上，不能挂在 .page 上。
+   因为 picker 页的 .mask / .bottombar 是 .page 的兄弟节点，挂 .page 会取不到值。
+   换算基准：750rpx 设计稿，1px = 2rpx。
+   ========================================================================== */
+page {
+  /* ---- 颜色（暖色系：米白底 + 暖褐墨 + 暖橙主色） ---- */
+  --c-bg:          #F7F5F2;                  /* 页面底色：暖米白 */
+  --c-card:        #FFFFFF;                  /* 卡片底色 */
+  --c-primary:     #E68A5E;                  /* 主色：低饱和暖橙，只做填充 */
+  --c-primary-ink: #B0602F;                  /* 主色沉一档，专供文字/描边（对比度 4.6:1） */
+  --c-primary-weak: rgba(230, 138, 94, .12); /* 浅主色底：标签选中、次要主色按钮 */
+  --c-primary-line: rgba(230, 138, 94, .28); /* 主色浅描边：虚线「＋添加」等功能提示 */
+  --c-track:       rgba(230, 138, 94, .15);  /* 进度条轨道 = 主色 15% 透明 */
+  --c-text:        #2B2118;                  /* 正文：暖褐墨 */
+  --c-text-2:      #8A7F76;                  /* 次要文字 */
+  --c-text-3:      #C4BAB1;                  /* 占位文字 */
+  --c-fill:        #F3EFEA;                  /* 浅暖底：次要按钮、输入框 */
+  --c-fill-2:      #ECE7E0;                  /* 浅暖底加深档 */
+  --c-line:        #F0ECE7;                  /* 分隔线 */
+  --c-ok:          #2E9E5B;                  /* 达标 */
+  --c-over:        #C9524F;                  /* 超标 */
+
+  /* ---- 圆角（24px = 48rpx，12px = 24rpx） ---- */
+  --r-card: 48rpx;
+  --r-ctl:  36rpx;
+  --r-sm:   24rpx;
+  --r-pill: 999rpx;
+
+  /* ---- 阴影（双层：一层远投 + 一层贴边，贴边那层防卡片下缘发脏） ---- */
+  --sh-card: 0 20rpx 60rpx rgba(43, 33, 24, .07), 0 4rpx 16rpx rgba(43, 33, 24, .04);
+  --sh-bar:  0 -8rpx 32rpx rgba(43, 33, 24, .07);
+  --sh-press: 0 2rpx 6rpx rgba(43, 33, 24, .05);
+
+  /* ---- 间距 ---- */
+  --sp-1: 8rpx;
+  --sp-2: 12rpx;
+  --sp-3: 16rpx;
+  --sp-4: 24rpx;
+  --sp-5: 32rpx;
+  --sp-6: 40rpx;
+  --sp-7: 48rpx;
+
+  /* ---- 字号 ---- */
+  --fs-display: 72rpx;
+  --fs-h1: 44rpx;
+  --fs-h2: 36rpx;
+  --fs-h3: 32rpx;
+  --fs-body: 28rpx;
+  --fs-sub: 24rpx;
+  --fs-cap: 22rpx;
+  --fs-mini: 20rpx;
+
+  /* ---- 页面基础 ---- */
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  padding-bottom: 48rpx;
+}
+
+/* 输入框占位色。部分基础库不支持 input 的 ::placeholder，
+   不支持时会被忽略、退回系统默认灰，不影响功能。 */
+input::placeholder,
+textarea::placeholder {
+  color: var(--c-text-3);
+}
+
+/* ============ 卡片 ============ */
+.card {
+  background: var(--c-card);
+  border-radius: var(--r-card);
+  /* 横向 40rpx 对齐设计稿的 20px 卡内距；纵向保持 32rpx，整页不会被撑高 */
+  padding: var(--sp-5) var(--sp-6);
+  margin: 0 var(--sp-6) var(--sp-4);
+  box-shadow: var(--sh-card);
+}
+
+.sec-title {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: var(--sp-4);
+  display: flex;
+  align-items: baseline;
+}
+
+.sec-tip {
+  font-size: var(--fs-cap);
+  font-weight: 300;
+  color: var(--c-text-2);
+  margin-left: var(--sp-2);
+}
+
+
+/* ============ 按钮 ============ */
+/* 苹果只有两种形态：主色填充 / 浅底次要。全部无描边，靠留白分区。 */
+.btn {
+  height: 96rpx;
+  line-height: 96rpx;
+  border-radius: var(--r-ctl);
+  font-size: 32rpx;
+  font-weight: 600;
+  text-align: center;
+  border: none;
+  padding: 0;
+  /* 只过渡 transform / opacity / box-shadow，不过渡 height / padding，避免重排 */
+  transition: transform 150ms cubic-bezier(.2, .8, .2, 1),
+              opacity 150ms ease,
+              box-shadow 150ms ease;
+}
+
+.btn::after {
+  border: none;
+}
+
+/* 按压态：<button> 由组件自动加 .button-hover，<view class="btn"> 走 :active。
+   两者同值，同时命中也不会叠加变暗。小程序没有鼠标悬停语义，hover 并入这一态。 */
+.btn:active,
+.btn.button-hover {
+  transform: scale(.97);
+  opacity: .88;
+  box-shadow: var(--sh-press);
+}
+
+/* 禁用态：WXSS 不支持属性选择器，只能用类名；透明度兜底 + 屏蔽点击 */
+.btn.is-disabled {
+  opacity: .42;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+/* 加载态：纯 CSS 转圈，不依赖 JS 状态字段 */
+.btn.is-loading {
+  pointer-events: none;
+}
+
+.btn.is-loading::before {
+  content: '';
+  display: inline-block;
+  width: 26rpx;
+  height: 26rpx;
+  margin-right: 10rpx;
+  vertical-align: -3rpx;
+  border: 4rpx solid rgba(255, 255, 255, .35);
+  border-top-color: #FFFFFF;
+  border-radius: 50%;
+  animation: btnSpin 800ms linear infinite;
+}
+
+.btn-ghost.is-loading::before,
+.btn-main.btn-plain.is-loading::before {
+  border-color: rgba(43, 33, 24, .18);
+  border-top-color: var(--c-text);
+}
+
+@keyframes btnSpin {
+  to { transform: rotate(1turn); }
+}
+
+.btn-main {
+  background: var(--c-primary);
+  color: #FFFFFF;
+}
+
+.btn-main.btn-plain {
+  background: var(--c-primary-weak);
+  color: var(--c-primary-ink);
+}
+
+.btn-ghost {
+  background: var(--c-fill);
+  color: var(--c-text);
+}
+
+.btn-block {
+  width: 100%;
+  display: block;
+}
+
+.btn-row {
+  display: flex;
+  gap: var(--sp-3);
+}
+
+.btn-row .btn {
+  flex: 1;
+}
+
+/* button 组件自带的按下态由上面的 .btn.button-hover 统一处理，
+   这里不再单独写 opacity，避免与 scale 叠加后过暗。 */
+
+/* ============ 点击反馈 ============ */
+/* 只按类名白名单加，绝不写 view:active —— 那会让整页在滚动时变淡 */
+.arrow:active,
+.filter:active,
+.quick:active,
+.fgram:active,
+.addf:active,
+.pickrow:active,
+.exhead:active,
+.radd:active,
+.datebox:active,
+.wnum:active,
+.fname:active,
+.mtext:active,
+.day:active,
+.nickname:active,
+.exdel:active,
+.exadd:active {
+  opacity: .6;
+}
+
+.tap {
+  opacity: .55;
+}
+
+/* ============ 空态 ============ */
+.empty {
+  text-align: center;
+  color: var(--c-text-2);
+  font-size: 26rpx;
+  line-height: 1.8;
+  padding: 64rpx 0;
+}
+
+/* ============ 弹层 ============ */
+.mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, .35);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-6);
+}
+
+.sheet {
+  width: 100%;
+  background: var(--c-card);
+  border-radius: var(--r-card);
+  padding: var(--sp-5);
+  box-sizing: border-box;
+}
+
+.sheet-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 6rpx;
+}
+
+.sheet-sub {
+  font-size: var(--fs-sub);
+  color: var(--c-text-2);
+  text-align: center;
+  margin-bottom: var(--sp-4);
+}
+
+.input-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-fill);
+  border-radius: var(--r-ctl);
+  padding: 8rpx var(--sp-4);
+}
+
+.input-line input {
+  flex: 1;
+  text-align: center;
+  font-size: 52rpx;
+  font-weight: 500;
+  color: var(--c-primary-ink);
+  height: 88rpx;
+}
+
+.input-line .unit {
+  font-size: var(--fs-body);
+  color: var(--c-text-2);
+  font-weight: 400;
+  padding-left: 8rpx;
+}
+
+.quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+  justify-content: center;
+}
+
+.quick {
+  background: var(--c-fill);
+  color: var(--c-text-2);
+  font-size: 26rpx;
+  padding: 14rpx var(--sp-4);
+  border-radius: var(--r-pill);
+  transition: opacity .12s ease;
+}
+
+.quick.on {
+  background: var(--c-primary-weak);
+  color: var(--c-primary-ink);
+  font-weight: 500;
+}
+
+/* ============ 小标签 ============ */
+.pill {
+  font-size: var(--fs-cap);
+  color: var(--c-text-2);
+  background: var(--c-fill);
+  padding: 6rpx var(--sp-3);
+  border-radius: var(--r-pill);
+}
+
+/* ============ 本地模式提示条（首页 / 记录页共用） ============ */
+.localbar {
+  display: flex;
+  align-items: center;
+  margin: var(--sp-3) var(--sp-4) 0;
+  padding: 16rpx 24rpx;
+  background: var(--c-primary-weak);
+  border-radius: var(--r-card);
+}
+
+.localbar-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: var(--c-primary-ink);
+  margin-right: 12rpx;
+  flex: 0 0 auto;
+}
+
+.localbar-t {
+  flex: 1;
+  font-size: var(--fs-cap);
+  font-weight: 300;
+  color: var(--c-primary-ink);
+}
+
+.localbar-a {
+  font-size: var(--fs-cap);
+  font-weight: 500;
+  color: var(--c-primary-ink);
+}
+
+.localbar:active {
+  opacity: .7;
+}
+
+/* ============ 进度条 ============ */
+/* 轨道 = 主色 15% 透明，填充 = 主色。
+   三列仍保留 c-carb / c-pro / c-fat 三个类名，方便以后想改回分色时一行就能改。 */
+.bar {
+  height: 12rpx;
+  background: var(--c-track);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+}
+
+.bar-in {
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--c-primary);
+  transition: width .25s ease;
+}
+
+.bar-in.c-carb {
+  background: var(--c-primary);
+}
+
+.bar-in.c-pro {
+  background: var(--c-primary);
+}
+
+.bar-in.c-fat {
+  background: var(--c-primary);
+}
+
+
+
+.filter {
+  display: inline-block;
+  font-size: 26rpx;
+  color: var(--c-text-2);
+  background: var(--c-fill);
+  padding: 14rpx 32rpx;
+  border-radius: var(--r-pill);
+  margin-right: var(--sp-2);
+  transition: opacity .12s ease;
+}
+
+.filter.on {
+  background: var(--c-primary-weak);
+  color: var(--c-primary-ink);
+  font-weight: 500;
+}
+
+.divider {
+  height: 2rpx;
+  background: var(--c-line);
+  margin: var(--sp-4) 0;
+}
+
+/* ============ 搜索框（食物库 / 添加食物 两页共用） ============ */
+/* 图标用 data-URI SVG：真矢量，任何分辨率都不糊，也不用往仓库塞图片 */
+.searchbox {
+  display: flex;
+  align-items: center;
+  height: 72rpx;
+  padding: 0 20rpx;
+  background: var(--c-fill);
+  border-radius: var(--r-ctl);
+}
+
+.sicon {
+  width: 32rpx;
+  height: 32rpx;
+  flex: 0 0 auto;
+  margin-right: var(--sp-2);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2386868B' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M16.5 16.5 21 21'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.sinput {
+  flex: 1;
+  min-width: 0;
+  height: 72rpx;
+  font-size: var(--fs-body);
+  background: transparent;
+  color: var(--c-text);
+}
+
+.sclear {
+  width: 56rpx;
+  height: 56rpx;
+  flex: 0 0 auto;
+  margin-left: 8rpx;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%23C7C7CC'/%3E%3Cpath d='M8.5 8.5l7 7M15.5 8.5l-7 7' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / 30rpx no-repeat;
+}
+
+.sclear:active {
+  opacity: .6;
+}
+
+/* ============ 预置食材的来源标注 / 无权威数据提示 ============ */
+.rtag.usda {
+  color: var(--c-primary-ink);
+  background: var(--c-primary-weak);
+}
+
+.srctip {
+  font-size: var(--fs-mini);
+  font-weight: 300;
+  color: var(--c-text-3);
+  line-height: 1.6;
+  padding: 0 40rpx var(--sp-2);
+}

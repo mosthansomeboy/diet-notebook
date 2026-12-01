@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "食物库 · 成分表",
+  "usingComponents": {
+    "swipe-cell": "/components/swipe-cell/swipe-cell",
+    "fab": "/components/fab/fab"
+  }
+}

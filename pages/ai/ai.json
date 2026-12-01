@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "食小卡 · AI 助手",
+  "usingComponents": {
+    "ai-chat": "/components/ai-chat/ai-chat"
+  }
+}

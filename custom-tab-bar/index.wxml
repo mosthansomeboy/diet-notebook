@@ -1,0 +1,38 @@
+<view class="tb">
+  <view class="tb-row">
+    <view class="tb-i {{cur === 0 ? 'on' : ''}}" data-idx="0" bindtap="onTap">
+      <text>今日</text>
+    </view>
+    <view class="tb-i {{cur === 1 ? 'on' : ''}}" data-idx="1" bindtap="onTap">
+      <text>食物库</text>
+    </view>
+
+    <!-- 居中核心按钮：食小卡入口 -->
+    <view class="tb-mid">
+      <view class="tb-ai" bindtap="onAi" hover-class="tb-ai-h" hover-stay-time="60">
+        <text class="tb-ai-s">✦</text>
+      </view>
+      <text class="tb-ai-t">食小卡</text>
+    </view>
+
+    <view class="tb-i {{cur === 2 ? 'on' : ''}}" data-idx="2" bindtap="onTap">
+      <text>记录</text>
+    </view>
+    <view class="tb-i {{cur === 3 ? 'on' : ''}}" data-idx="3" bindtap="onTap">
+      <text>我的</text>
+    </view>
+  </view>
+</view>
+
+<!-- 对话抽屉：z-index 高于 tabBar，输入框不再被底部栏遮挡 -->
+<sheet show="{{open}}" bare="{{true}}" height="{{boxH}}" lift="{{lift}}" bind:close="onClose">
+  <view class="tb-drawer">
+    <view class="tb-head">
+      <text>食小卡 · 营养问答</text>
+      <text class="tb-full" bindtap="onFull">全屏 ↗</text>
+    </view>
+    <view class="tb-chat">
+      <ai-chat compact="{{true}}" keyboardAware="{{false}}" />
+    </view>
+  </view>
+</sheet>

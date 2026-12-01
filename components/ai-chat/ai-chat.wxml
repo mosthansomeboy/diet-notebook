@@ -1,0 +1,39 @@
+<!-- 食小卡 · 对话面板：免责条常驻在 scroll-view 之外，任何形态首屏可见 -->
+<view class="chat {{compact ? 'is-compact' : ''}} {{kbOn ? 'kb-on' : ''}}" style="{{padB}}">
+  <view class="tip">AI 回答仅供营养科普参考，不构成医疗建议</view>
+
+  <scroll-view class="flow" scroll-y scroll-into-view="{{intoView}}" scroll-with-animation>
+    <view class="hello" wx:if="{{msgs.length <= 1}}">
+      <view class="hello-t">可以这样问我</view>
+      <view class="quicks">
+        <view class="quick" wx:for="{{quicks}}" wx:key="*this" data-q="{{item}}" bindtap="tapQuick">{{item}}</view>
+      </view>
+    </view>
+
+    <block wx:for="{{msgs}}" wx:key="id">
+      <view class="row {{item.role}}" id="m{{item.id}}">
+        <view class="bub">{{item.text}}<view class="dots" wx:if="{{item.typing}}"><view class="d"></view><view class="d"></view><view class="d"></view></view></view>
+      </view>
+    </block>
+  </scroll-view>
+
+  <view class="bar">
+    <textarea
+      class="ipt"
+      value="{{input}}"
+      placeholder="问问热量、配餐、营养知识…"
+      placeholder-class="ipt-ph"
+      auto-height
+      maxlength="200"
+      cursor-spacing="24"
+      show-confirm-bar="{{false}}"
+      adjust-position="{{false}}"
+      bindinput="onInput"
+      bindconfirm="send"
+      disabled="{{busy}}" />
+    <view class="send {{canSend ? 'on' : ''}}" bindtap="send">
+      <view class="spin" wx:if="{{busy}}"></view>
+      <text wx:else>发送</text>
+    </view>
+  </view>
+</view>
